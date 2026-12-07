@@ -42,8 +42,10 @@ def create_app(config_name=None):
     # Register Blueprints
     from app.routes.health import health_bp
     from app.routes.auth import auth_bp
+    from app.routes.reuse_ideas import reuse_bp
     app.register_blueprint(health_bp)
     app.register_blueprint(auth_bp)
+    app.register_blueprint(reuse_bp)
 
     # Register Global JSON Error Handlers
     register_error_handlers(app)
