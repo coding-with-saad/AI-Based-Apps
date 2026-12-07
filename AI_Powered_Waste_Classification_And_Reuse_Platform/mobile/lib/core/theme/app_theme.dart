@@ -35,25 +35,25 @@ class AppTheme {
         elevation: 2,
         shape: RoundedRectangleBorder(borderRadius: AppRadii.borderMd),
       ),
-      inputDecorationTheme: InputDecorationTheme(
+      inputDecorationTheme: const InputDecorationTheme(
         filled: true,
         fillColor: AppColors.cardSurface,
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 14),
         border: OutlineInputBorder(
           borderRadius: AppRadii.borderMd,
-          borderSide: const BorderSide(color: AppColors.inputBorder),
+          borderSide: BorderSide(color: AppColors.inputBorder),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: AppRadii.borderMd,
-          borderSide: const BorderSide(color: AppColors.inputBorder),
+          borderSide: BorderSide(color: AppColors.inputBorder),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: AppRadii.borderMd,
-          borderSide: const BorderSide(color: AppColors.forestGreen, width: 2),
+          borderSide: BorderSide(color: AppColors.forestGreen, width: 2),
         ),
         errorBorder: OutlineInputBorder(
           borderRadius: AppRadii.borderMd,
-          borderSide: const BorderSide(color: AppColors.errorRed),
+          borderSide: BorderSide(color: AppColors.errorRed),
         ),
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
