@@ -47,6 +47,7 @@ def create_app(config_name=None):
     from app.routes.projects import projects_bp
     from app.routes.eco_progress import progress_bp
     from app.routes.model_feedback import feedback_bp
+    from app.routes.community import community_bp
     app.register_blueprint(health_bp)
     app.register_blueprint(auth_bp)
     app.register_blueprint(reuse_bp)
@@ -54,6 +55,7 @@ def create_app(config_name=None):
     app.register_blueprint(projects_bp)
     app.register_blueprint(progress_bp)
     app.register_blueprint(feedback_bp)
+    app.register_blueprint(community_bp)
 
     # Register Global JSON Error Handlers
     register_error_handlers(app)

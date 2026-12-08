@@ -9,6 +9,7 @@ def app():
     app.test_scans = {}
     app.test_projects = {}
     app.test_feedback = {}
+    app.test_community = {}
 
     # Clean test database collection before each test if connected to MongoDB
     with app.app_context():
@@ -18,6 +19,7 @@ def app():
                 db.db.scans.delete_many({})
                 db.db.projects.delete_many({})
                 db.db.model_feedback.delete_many({})
+                db.db.community_posts.delete_many({})
             except Exception:
                 pass
 
@@ -31,6 +33,7 @@ def app():
                 db.db.scans.delete_many({})
                 db.db.projects.delete_many({})
                 db.db.model_feedback.delete_many({})
+                db.db.community_posts.delete_many({})
             except Exception:
                 pass
 
