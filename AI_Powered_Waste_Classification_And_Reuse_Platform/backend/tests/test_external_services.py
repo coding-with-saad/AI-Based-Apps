@@ -14,23 +14,25 @@ def test_external_services_unconfigured_guidance(client):
     token = get_auth_token(client)
     headers = {"Authorization": f"Bearer {token}"}
 
-    # 1. Web Search
+    # 1. Brave Web Search
     search_res = client.get("/api/v1/external/search?q=recycling", headers=headers)
     assert search_res.status_code == 200
     search_data = json.loads(search_res.data)["data"]
     assert search_data["is_configured"] is False
-    assert "setup_guidance" in search_data
+    assert search_data["provider"] == "Brave Search API"
+    assert "BRAVE_SEARCH_API_KEY" in search_data["setup_guidance"]
 
     # 2. YouTube Search
     yt_res = client.get("/api/v1/external/youtube?q=upcycling", headers=headers)
     assert yt_res.status_code == 200
     yt_data = json.loads(yt_res.data)["data"]
     assert yt_data["is_configured"] is False
-    assert "setup_guidance" in yt_data
+    assert yt_data["provider"] == "YouTube Data API v3"
 
-    # 3. Recycling Locator
+    # 3. OpenStreetMap Recycling Locator
     loc_res = client.get("/api/v1/external/recycling-locator?query=city", headers=headers)
     assert loc_res.status_code == 200
     loc_data = json.loads(loc_res.data)["data"]
-    assert loc_data["is_configured"] is False
-    assert "setup_guidance" in loc_data
+    assert loc_data["is_configured"] is True
+    assert loc_data["provider"] == "OpenStreetMap Overpass API"
+    assert "OpenStreetMap" in loc_data["attribution"]
