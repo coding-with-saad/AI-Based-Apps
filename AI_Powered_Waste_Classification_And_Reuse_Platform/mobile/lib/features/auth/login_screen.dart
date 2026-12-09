@@ -32,8 +32,10 @@ class _LoginScreenState extends State<LoginScreen> {
 
   void _handleLogin() async {
     setState(() {
-      _emailError = _emailController.text.trim().isEmpty ? 'Email is required' : null;
-      _passwordError = _passwordController.text.isEmpty ? 'Password is required' : null;
+      _emailError =
+          _emailController.text.trim().isEmpty ? 'Email is required' : null;
+      _passwordError =
+          _passwordController.text.isEmpty ? 'Password is required' : null;
     });
 
     if (_emailError != null || _passwordError != null) return;
@@ -53,7 +55,8 @@ class _LoginScreenState extends State<LoginScreen> {
         MaterialPageRoute(builder: (_) => const MainShell()),
       );
     } else {
-      AppSnackbar.showError(context, authProvider.errorMessage ?? 'Login failed');
+      AppSnackbar.showError(
+          context, authProvider.errorMessage ?? 'Login failed');
     }
   }
 
@@ -62,7 +65,8 @@ class _LoginScreenState extends State<LoginScreen> {
     final authProvider = context.watch<AuthProvider>();
 
     return Scaffold(
-      appBar: const AppAppBar(title: 'Login to GreenGuardian', showBackButton: false),
+      appBar: const AppAppBar(
+          title: 'Login to GreenGuardian', showBackButton: false),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(24.0),
@@ -70,7 +74,8 @@ class _LoginScreenState extends State<LoginScreen> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               const SizedBox(height: 24),
-              const Icon(Icons.eco_rounded, size: 64, color: AppColors.forestGreen),
+              const Icon(Icons.eco_rounded,
+                  size: 64, color: AppColors.forestGreen),
               const SizedBox(height: 16),
               Text(
                 'Welcome Back',

@@ -33,7 +33,9 @@ class ImagePreviewScreen extends StatelessWidget {
                 icon: Icons.bolt_rounded,
                 onPressed: () {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('AI Classifier analysis simulation triggered!')),
+                    const SnackBar(
+                        content: Text(
+                            'AI Classifier analysis simulation triggered!')),
                   );
                 },
               ),

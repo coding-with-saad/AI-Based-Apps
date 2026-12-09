@@ -30,17 +30,24 @@ class TfliteService {
       // Verify model and labels assets exist per prompt instruction:
       // "Verify model and labels assets exist; if missing, do not create fake predictions."
       try {
-        final labelData = await rootBundle.loadString('assets/models/labels.txt');
-        _labels = labelData.split('\n').map((l) => l.trim()).where((l) => l.isNotEmpty).toList();
+        final labelData =
+            await rootBundle.loadString('assets/models/labels.txt');
+        _labels = labelData
+            .split('\n')
+            .map((l) => l.trim())
+            .where((l) => l.isNotEmpty)
+            .toList();
       } catch (_) {
-        throw Exception('Model labels asset (assets/models/labels.txt) is missing. Please export and add the model to assets. No fake predictions allowed.');
+        throw Exception(
+            'Model labels asset (assets/models/labels.txt) is missing. Please export and add the model to assets. No fake predictions allowed.');
       }
 
       try {
         await rootBundle.load('assets/models/garbage_classifier.tflite');
         _isInitialized = true;
       } catch (_) {
-        throw Exception('TFLite model asset (assets/models/garbage_classifier.tflite) is missing. Please export and add the model to assets. No fake predictions allowed.');
+        throw Exception(
+            'TFLite model asset (assets/models/garbage_classifier.tflite) is missing. Please export and add the model to assets. No fake predictions allowed.');
       }
     } catch (e) {
       _isInitialized = false;

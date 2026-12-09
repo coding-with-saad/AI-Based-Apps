@@ -5,7 +5,8 @@ import 'package:greenguardian_mobile/features/auth/login_screen.dart';
 import 'package:greenguardian_mobile/providers/auth_provider.dart';
 
 void main() {
-  testWidgets('Login screen validation test for empty fields', (WidgetTester tester) async {
+  testWidgets('Login screen validation test for empty fields',
+      (WidgetTester tester) async {
     await tester.pumpWidget(
       MultiProvider(
         providers: [

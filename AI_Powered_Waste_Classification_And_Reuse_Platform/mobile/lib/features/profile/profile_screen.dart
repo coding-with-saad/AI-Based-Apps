@@ -32,7 +32,8 @@ class ProfileScreen extends StatelessWidget {
                   const SizedBox(height: 12),
                   Text(
                     user?['username'] ?? 'Eco Warrior',
-                    style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                    style: const TextStyle(
+                        fontSize: 20, fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(height: 4),
                   Text(
@@ -47,7 +48,10 @@ class ProfileScreen extends StatelessWidget {
                       const SizedBox(width: 8),
                       Text(
                         'Eco Points: ${user?['eco_points'] ?? 0}',
-                        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: AppColors.emeraldGreen),
+                        style: const TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
+                            color: AppColors.emeraldGreen),
                       ),
                     ],
                   ),

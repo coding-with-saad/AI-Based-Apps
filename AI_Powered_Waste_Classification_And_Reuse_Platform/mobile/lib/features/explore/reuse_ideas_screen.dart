@@ -22,7 +22,8 @@ class _ReuseIdeasScreenState extends State<ReuseIdeasScreen> {
       'id': 'idea_plastic_1',
       'category': 'Plastic',
       'title': 'Self-Watering Bottle Planter',
-      'explanation': 'Transform empty plastic beverage bottles into self-watering planters.',
+      'explanation':
+          'Transform empty plastic beverage bottles into self-watering planters.',
       'difficulty': 'Easy',
       'time_band': '20-30 mins',
       'cost_band': 'Free',
@@ -32,7 +33,8 @@ class _ReuseIdeasScreenState extends State<ReuseIdeasScreen> {
       'id': 'idea_cardboard_1',
       'category': 'Cardboard',
       'title': 'Desktop Desk Organizer',
-      'explanation': 'Turn shipping boxes into compartmentalized desktop organizers.',
+      'explanation':
+          'Turn shipping boxes into compartmentalized desktop organizers.',
       'difficulty': 'Easy',
       'time_band': '30-45 mins',
       'cost_band': 'Free',
@@ -42,7 +44,8 @@ class _ReuseIdeasScreenState extends State<ReuseIdeasScreen> {
       'id': 'idea_batteries_1',
       'category': 'Batteries',
       'title': 'Hazardous Safe Disposal Notice',
-      'explanation': 'Batteries contain toxic chemicals. DIY upcycling is prohibited.',
+      'explanation':
+          'Batteries contain toxic chemicals. DIY upcycling is prohibited.',
       'difficulty': 'N/A',
       'time_band': 'N/A',
       'cost_band': 'N/A',
@@ -60,7 +63,11 @@ class _ReuseIdeasScreenState extends State<ReuseIdeasScreen> {
   Widget build(BuildContext context) {
     final filteredIdeas = _selectedCategory == null
         ? _mockIdeas
-        : _mockIdeas.where((i) => i['category'].toString().toLowerCase() == _selectedCategory!.toLowerCase()).toList();
+        : _mockIdeas
+            .where((i) =>
+                i['category'].toString().toLowerCase() ==
+                _selectedCategory!.toLowerCase())
+            .toList();
 
     return Scaffold(
       appBar: const AppAppBar(title: 'Curated Reuse Ideas'),
@@ -83,19 +90,22 @@ class _ReuseIdeasScreenState extends State<ReuseIdeasScreen> {
                     AppChip(
                       label: 'Plastic',
                       isSelected: _selectedCategory == 'Plastic',
-                      onTap: () => setState(() => _selectedCategory = 'Plastic'),
+                      onTap: () =>
+                          setState(() => _selectedCategory = 'Plastic'),
                     ),
                     const SizedBox(width: 8),
                     AppChip(
                       label: 'Cardboard',
                       isSelected: _selectedCategory == 'Cardboard',
-                      onTap: () => setState(() => _selectedCategory = 'Cardboard'),
+                      onTap: () =>
+                          setState(() => _selectedCategory = 'Cardboard'),
                     ),
                     const SizedBox(width: 8),
                     AppChip(
                       label: 'Batteries',
                       isSelected: _selectedCategory == 'Batteries',
-                      onTap: () => setState(() => _selectedCategory = 'Batteries'),
+                      onTap: () =>
+                          setState(() => _selectedCategory = 'Batteries'),
                     ),
                   ],
                 ),
@@ -112,12 +122,15 @@ class _ReuseIdeasScreenState extends State<ReuseIdeasScreen> {
                   return Padding(
                     padding: const EdgeInsets.only(bottom: 12.0),
                     child: AppCard(
-                      backgroundColor: isHazardous ? const Color(0xFFFFEBEE) : AppColors.cardSurface,
+                      backgroundColor: isHazardous
+                          ? const Color(0xFFFFEBEE)
+                          : AppColors.cardSurface,
                       onTap: () {
                         Navigator.push(
                           context,
                           MaterialPageRoute(
-                            builder: (_) => IdeaDetailsScreen(ideaId: idea['id']),
+                            builder: (_) =>
+                                IdeaDetailsScreen(ideaId: idea['id']),
                           ),
                         );
                       },
@@ -129,27 +142,35 @@ class _ReuseIdeasScreenState extends State<ReuseIdeasScreen> {
                             children: [
                               Chip(
                                 label: Text(idea['category']),
-                                backgroundColor: isHazardous ? AppColors.errorRed : AppColors.lightMint,
+                                backgroundColor: isHazardous
+                                    ? AppColors.errorRed
+                                    : AppColors.lightMint,
                                 labelStyle: TextStyle(
-                                  color: isHazardous ? Colors.white : AppColors.forestGreen,
+                                  color: isHazardous
+                                      ? Colors.white
+                                      : AppColors.forestGreen,
                                   fontWeight: FontWeight.bold,
                                 ),
                               ),
                               Text(
                                 idea['difficulty'],
-                                style: const TextStyle(fontWeight: FontWeight.w600, color: AppColors.textSecondary),
+                                style: const TextStyle(
+                                    fontWeight: FontWeight.w600,
+                                    color: AppColors.textSecondary),
                               ),
                             ],
                           ),
                           const SizedBox(height: 8),
                           Text(
                             idea['title'],
-                            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                            style: const TextStyle(
+                                fontSize: 18, fontWeight: FontWeight.bold),
                           ),
                           const SizedBox(height: 4),
                           Text(
                             idea['explanation'],
-                            style: const TextStyle(color: AppColors.textSecondary),
+                            style:
+                                const TextStyle(color: AppColors.textSecondary),
                           ),
                         ],
                       ),

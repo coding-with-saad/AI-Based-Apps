@@ -69,7 +69,10 @@ class AppTheme {
         backgroundColor: AppColors.cardSurface,
         indicatorColor: AppColors.lightMint,
         labelTextStyle: WidgetStateProperty.all(
-          const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.forestGreen),
+          const TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w600,
+              color: AppColors.forestGreen),
         ),
       ),
     );

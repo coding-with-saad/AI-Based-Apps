@@ -89,13 +89,15 @@ class _SplashLandingScreenState extends State<SplashLandingScreen> {
               const SizedBox(height: 48),
               if (authProvider.isLoading)
                 const Center(
-                  child: CircularProgressIndicator(color: AppColors.forestGreen),
+                  child:
+                      CircularProgressIndicator(color: AppColors.forestGreen),
                 )
               else if (authProvider.isAuthenticated)
                 AppCard(
                   child: Column(
                     children: [
-                      const Icon(Icons.check_circle_rounded, color: AppColors.successGreen, size: 40),
+                      const Icon(Icons.check_circle_rounded,
+                          color: AppColors.successGreen, size: 40),
                       const SizedBox(height: 12),
                       Text(
                         'Welcome Back, ${authProvider.currentUser?['username'] ?? 'User'}!',
@@ -121,7 +123,8 @@ class _SplashLandingScreenState extends State<SplashLandingScreen> {
                     children: [
                       const Text(
                         'Join GreenGuardian AI',
-                        style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                        style: TextStyle(
+                            fontSize: 18, fontWeight: FontWeight.bold),
                       ),
                       const SizedBox(height: 8),
                       const Text(

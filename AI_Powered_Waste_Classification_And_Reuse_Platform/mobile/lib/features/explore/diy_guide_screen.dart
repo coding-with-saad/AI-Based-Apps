@@ -39,7 +39,8 @@ class _DiyGuideScreenState extends State<DiyGuideScreen> {
               const SizedBox(height: 24),
               Text(
                 'Step ${_currentStep + 1} of ${_steps.length}',
-                style: const TextStyle(fontWeight: FontWeight.bold, color: AppColors.emeraldGreen),
+                style: const TextStyle(
+                    fontWeight: FontWeight.bold, color: AppColors.emeraldGreen),
               ),
               const SizedBox(height: 12),
               Expanded(
@@ -48,7 +49,10 @@ class _DiyGuideScreenState extends State<DiyGuideScreen> {
                     child: Text(
                       _steps[_currentStep],
                       textAlign: TextAlign.center,
-                      style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w600, height: 1.4),
+                      style: const TextStyle(
+                          fontSize: 20,
+                          fontWeight: FontWeight.w600,
+                          height: 1.4),
                     ),
                   ),
                 ),
@@ -69,12 +73,15 @@ class _DiyGuideScreenState extends State<DiyGuideScreen> {
                   if (_currentStep > 0) const SizedBox(width: 12),
                   Expanded(
                     child: AppButton(
-                      text: _currentStep < _steps.length - 1 ? 'Next Step' : 'Mark as Completed',
+                      text: _currentStep < _steps.length - 1
+                          ? 'Next Step'
+                          : 'Mark as Completed',
                       onPressed: () {
                         if (_currentStep < _steps.length - 1) {
                           setState(() => _currentStep++);
                         } else {
-                          AppSnackbar.showSuccess(context, 'Project marked as completed! Eco points added.');
+                          AppSnackbar.showSuccess(context,
+                              'Project marked as completed! Eco points added.');
                           Navigator.pop(context);
                         }
                       },

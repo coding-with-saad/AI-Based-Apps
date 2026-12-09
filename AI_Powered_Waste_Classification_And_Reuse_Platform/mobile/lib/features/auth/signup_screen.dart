@@ -37,12 +37,18 @@ class _SignupScreenState extends State<SignupScreen> {
     final password = _passwordController.text;
 
     setState(() {
-      _usernameError = username.length < 3 ? 'Username must be at least 3 chars' : null;
+      _usernameError =
+          username.length < 3 ? 'Username must be at least 3 chars' : null;
       _emailError = email.isEmpty ? 'Email is required' : null;
-      _passwordError = password.length < 6 ? 'Password must be at least 6 chars' : null;
+      _passwordError =
+          password.length < 6 ? 'Password must be at least 6 chars' : null;
     });
 
-    if (_usernameError != null || _emailError != null || _passwordError != null) return;
+    if (_usernameError != null ||
+        _emailError != null ||
+        _passwordError != null) {
+      return;
+    }
 
     final authProvider = context.read<AuthProvider>();
     final success = await authProvider.signup(username, email, password);
@@ -57,7 +63,8 @@ class _SignupScreenState extends State<SignupScreen> {
         (route) => false,
       );
     } else {
-      AppSnackbar.showError(context, authProvider.errorMessage ?? 'Signup failed');
+      AppSnackbar.showError(
+          context, authProvider.errorMessage ?? 'Signup failed');
     }
   }
 

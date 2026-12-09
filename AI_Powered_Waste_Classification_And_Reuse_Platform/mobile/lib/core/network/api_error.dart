@@ -23,11 +23,13 @@ class ApiError implements Exception {
     }
     return ApiError(
       code: 'SERVER_ERROR',
-      message: json['message']?.toString() ?? 'Server returned invalid error format',
+      message:
+          json['message']?.toString() ?? 'Server returned invalid error format',
       statusCode: statusCode,
     );
   }
 
   @override
-  String toString() => 'ApiError(code: $code, message: $message, status: $statusCode)';
+  String toString() =>
+      'ApiError(code: $code, message: $message, status: $statusCode)';
 }

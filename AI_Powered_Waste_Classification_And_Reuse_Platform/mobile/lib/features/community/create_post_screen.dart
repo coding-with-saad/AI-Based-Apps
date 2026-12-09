@@ -29,7 +29,8 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
       return;
     }
     if (_descriptionController.text.trim().length < 10) {
-      AppSnackbar.showError(context, 'Description must be at least 10 characters.');
+      AppSnackbar.showError(
+          context, 'Description must be at least 10 characters.');
       return;
     }
 
@@ -55,15 +56,27 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
               const SizedBox(height: 16),
               AppTextField(
                 label: 'Description',
-                hint: 'Describe how you built this project and materials used...',
+                hint:
+                    'Describe how you built this project and materials used...',
                 controller: _descriptionController,
               ),
               const SizedBox(height: 16),
               DropdownButtonFormField<String>(
                 value: _selectedCategory,
-                decoration: const InputDecoration(labelText: 'Material Category'),
-                items: ['Plastic', 'Cardboard', 'Paper', 'Glass', 'Metal', 'Organic', 'Clothes', 'Shoes']
-                    .map((cat) => DropdownMenuItem(value: cat, child: Text(cat)))
+                decoration:
+                    const InputDecoration(labelText: 'Material Category'),
+                items: [
+                  'Plastic',
+                  'Cardboard',
+                  'Paper',
+                  'Glass',
+                  'Metal',
+                  'Organic',
+                  'Clothes',
+                  'Shoes'
+                ]
+                    .map(
+                        (cat) => DropdownMenuItem(value: cat, child: Text(cat)))
                     .toList(),
                 onChanged: (val) {
                   if (val != null) setState(() => _selectedCategory = val);

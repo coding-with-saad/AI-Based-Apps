@@ -9,14 +9,18 @@ class ExploreScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: const AppAppBar(title: 'Explore & Discover', showBackButton: false),
+      appBar:
+          const AppAppBar(title: 'Explore & Discover', showBackButton: false),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.all(16.0),
           children: [
             const Text(
               'Upcycling Hub',
-              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: AppColors.forestGreen),
+              style: TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
+                  color: AppColors.forestGreen),
             ),
             const SizedBox(height: 12),
             GridView.count(
@@ -27,10 +31,14 @@ class ExploreScreen extends StatelessWidget {
               mainAxisSpacing: 12,
               childAspectRatio: 1.3,
               children: [
-                _buildExploreCard(context, 'Reuse Ideas', Icons.lightbulb, AppColors.emeraldGreen),
-                _buildExploreCard(context, 'Safety Checker', Icons.security, AppColors.warningAmber),
-                _buildExploreCard(context, 'Eco Shopping', Icons.shopping_bag, AppColors.infoBlue),
-                _buildExploreCard(context, 'Community Feed', Icons.people, AppColors.successGreen),
+                _buildExploreCard(context, 'Reuse Ideas', Icons.lightbulb,
+                    AppColors.emeraldGreen),
+                _buildExploreCard(context, 'Safety Checker', Icons.security,
+                    AppColors.warningAmber),
+                _buildExploreCard(context, 'Eco Shopping', Icons.shopping_bag,
+                    AppColors.infoBlue),
+                _buildExploreCard(context, 'Community Feed', Icons.people,
+                    AppColors.successGreen),
               ],
             ),
           ],
@@ -39,7 +47,8 @@ class ExploreScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildExploreCard(BuildContext context, String title, IconData icon, Color color) {
+  Widget _buildExploreCard(
+      BuildContext context, String title, IconData icon, Color color) {
     return AppCard(
       onTap: () {},
       child: Column(
@@ -49,7 +58,10 @@ class ExploreScreen extends StatelessWidget {
           const SizedBox(height: 12),
           Text(
             title,
-            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: AppColors.textPrimary),
+            style: const TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.bold,
+                color: AppColors.textPrimary),
           ),
         ],
       ),

@@ -10,18 +10,25 @@ class SafetyCheckerScreen extends StatelessWidget {
     {
       'category': 'Batteries',
       'hazard_level': 'High',
-      'risk': 'Chemical leak, toxic heavy metal exposure, or thermal fire hazard.',
-      'prohibited': 'Never cut, crush, burn, or attempt DIY upcycling with batteries.',
-      'handling': 'Store in a dry, non-conductive container. Cover terminals with electrical tape.',
-      'disposal': 'Deliver to municipal hazardous waste collection or battery recycling drop-off bins.'
+      'risk':
+          'Chemical leak, toxic heavy metal exposure, or thermal fire hazard.',
+      'prohibited':
+          'Never cut, crush, burn, or attempt DIY upcycling with batteries.',
+      'handling':
+          'Store in a dry, non-conductive container. Cover terminals with electrical tape.',
+      'disposal':
+          'Deliver to municipal hazardous waste collection or battery recycling drop-off bins.'
     },
     {
       'category': 'Broken Glass',
       'hazard_level': 'Medium-High',
       'risk': 'Puncture wounds and severe cut lacerations.',
-      'prohibited': 'Never place loose broken glass directly into plastic trash bags.',
-      'handling': 'Wear thick cut-resistant gloves and safety goggles. Sweep small pieces into cardboard.',
-      'disposal': 'Wrap securely in rigid cardboard box, seal with tape, label BROKEN GLASS, and dispose per municipal guidelines.'
+      'prohibited':
+          'Never place loose broken glass directly into plastic trash bags.',
+      'handling':
+          'Wear thick cut-resistant gloves and safety goggles. Sweep small pieces into cardboard.',
+      'disposal':
+          'Wrap securely in rigid cardboard box, seal with tape, label BROKEN GLASS, and dispose per municipal guidelines.'
     },
   ];
 
@@ -44,19 +51,25 @@ class SafetyCheckerScreen extends StatelessWidget {
                   children: [
                     Row(
                       children: [
-                        const Icon(Icons.warning_amber_rounded, color: AppColors.errorRed, size: 28),
+                        const Icon(Icons.warning_amber_rounded,
+                            color: AppColors.errorRed, size: 28),
                         const SizedBox(width: 8),
                         Text(
                           guide['category']!,
-                          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: AppColors.errorRed),
+                          style: const TextStyle(
+                              fontSize: 18,
+                              fontWeight: FontWeight.bold,
+                              color: AppColors.errorRed),
                         ),
                       ],
                     ),
                     const SizedBox(height: 12),
-                    _buildDangerSection('Prohibited Action', guide['prohibited']!),
+                    _buildDangerSection(
+                        'Prohibited Action', guide['prohibited']!),
                     _buildDangerSection('Risk', guide['risk']!),
                     _buildDangerSection('Safe Handling', guide['handling']!),
-                    _buildDangerSection('Official Disposal', guide['disposal']!),
+                    _buildDangerSection(
+                        'Official Disposal', guide['disposal']!),
                   ],
                 ),
               ),
@@ -75,11 +88,15 @@ class SafetyCheckerScreen extends StatelessWidget {
         children: [
           Text(
             title,
-            style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: AppColors.textPrimary),
+            style: const TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.bold,
+                color: AppColors.textPrimary),
           ),
           Text(
             desc,
-            style: const TextStyle(fontSize: 14, color: AppColors.textSecondary),
+            style:
+                const TextStyle(fontSize: 14, color: AppColors.textSecondary),
           ),
         ],
       ),

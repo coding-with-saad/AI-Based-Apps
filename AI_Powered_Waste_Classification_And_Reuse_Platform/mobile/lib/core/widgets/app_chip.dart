@@ -18,7 +18,9 @@ class AppChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final bg = isSelected ? (color ?? AppColors.forestGreen) : AppColors.surfaceVariant;
+    final bg = isSelected
+        ? (color ?? AppColors.forestGreen)
+        : AppColors.surfaceVariant;
     final fg = isSelected ? Colors.white : AppColors.textPrimary;
 
     return GestureDetector(

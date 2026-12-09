@@ -66,11 +66,13 @@ class HomeScreen extends StatelessWidget {
               AppCard(
                 child: Column(
                   children: [
-                    const Icon(Icons.camera_enhance_rounded, size: 48, color: AppColors.forestGreen),
+                    const Icon(Icons.camera_enhance_rounded,
+                        size: 48, color: AppColors.forestGreen),
                     const SizedBox(height: 12),
                     const Text(
                       'AI Waste Scanner',
-                      style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                      style:
+                          TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                     ),
                     const SizedBox(height: 4),
                     const Text(
@@ -98,18 +100,21 @@ class HomeScreen extends StatelessWidget {
                   children: [
                     Row(
                       children: [
-                        Icon(Icons.lightbulb_outline, color: AppColors.warningAmber),
+                        Icon(Icons.lightbulb_outline,
+                            color: AppColors.warningAmber),
                         SizedBox(width: 8),
                         Text(
                           'Sustainability Tip of the Day',
-                          style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                          style: TextStyle(
+                              fontSize: 16, fontWeight: FontWeight.bold),
                         ),
                       ],
                     ),
                     SizedBox(height: 8),
                     Text(
                       'Rinsing out plastic containers before recycling prevents food residue contamination and increases recyclability success!',
-                      style: TextStyle(color: AppColors.textSecondary, height: 1.4),
+                      style: TextStyle(
+                          color: AppColors.textSecondary, height: 1.4),
                     ),
                   ],
                 ),

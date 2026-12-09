@@ -26,7 +26,8 @@ class ApiClient {
   Future<bool> checkHealth() async {
     try {
       final uri = Uri.parse('${EnvConfig.baseUrl}/health');
-      final response = await _client.get(uri).timeout(const Duration(seconds: 4));
+      final response =
+          await _client.get(uri).timeout(const Duration(seconds: 4));
       return response.statusCode == 200 || response.statusCode == 503;
     } catch (_) {
       return false;
@@ -38,20 +39,8 @@ class ApiClient {
     final headers = await _getHeaders(requiresAuth: requiresAuth);
 
     try {
-      final response = await _client.get(uri, headers: headers).timeout(EnvConfig.requestTimeout);
-      return _processResponse(response);
-    } catch (e) {
-      throw _handleNetworkError(e);
-    }
-  }
-
-  Future<dynamic> post(String endpoint, {dynamic body, bool requiresAuth = true}) async {
-    final uri = Uri.parse('${EnvConfig.baseUrl}$endpoint');
-    final headers = await _getHeaders(requiresAuth: requiresAuth);
-
-    try {
       final response = await _client
-          .post(uri, headers: headers, body: body != null ? jsonEncode(body) : null)
+          .get(uri, headers: headers)
           .timeout(EnvConfig.requestTimeout);
       return _processResponse(response);
     } catch (e) {
@@ -59,13 +48,31 @@ class ApiClient {
     }
   }
 
-  Future<dynamic> put(String endpoint, {dynamic body, bool requiresAuth = true}) async {
+  Future<dynamic> post(String endpoint,
+      {dynamic body, bool requiresAuth = true}) async {
     final uri = Uri.parse('${EnvConfig.baseUrl}$endpoint');
     final headers = await _getHeaders(requiresAuth: requiresAuth);
 
     try {
       final response = await _client
-          .put(uri, headers: headers, body: body != null ? jsonEncode(body) : null)
+          .post(uri,
+              headers: headers, body: body != null ? jsonEncode(body) : null)
+          .timeout(EnvConfig.requestTimeout);
+      return _processResponse(response);
+    } catch (e) {
+      throw _handleNetworkError(e);
+    }
+  }
+
+  Future<dynamic> put(String endpoint,
+      {dynamic body, bool requiresAuth = true}) async {
+    final uri = Uri.parse('${EnvConfig.baseUrl}$endpoint');
+    final headers = await _getHeaders(requiresAuth: requiresAuth);
+
+    try {
+      final response = await _client
+          .put(uri,
+              headers: headers, body: body != null ? jsonEncode(body) : null)
           .timeout(EnvConfig.requestTimeout);
       return _processResponse(response);
     } catch (e) {
@@ -78,7 +85,9 @@ class ApiClient {
     final headers = await _getHeaders(requiresAuth: requiresAuth);
 
     try {
-      final response = await _client.delete(uri, headers: headers).timeout(EnvConfig.requestTimeout);
+      final response = await _client
+          .delete(uri, headers: headers)
+          .timeout(EnvConfig.requestTimeout);
       return _processResponse(response);
     } catch (e) {
       throw _handleNetworkError(e);
@@ -112,7 +121,8 @@ class ApiClient {
     if (e is ApiError) return e;
     return ApiError(
       code: 'NETWORK_ERROR',
-      message: 'Unable to connect to GreenGuardian server (${EnvConfig.baseUrl}). Please check backend status & network connection.',
+      message:
+          'Unable to connect to GreenGuardian server (${EnvConfig.baseUrl}). Please check backend status & network connection.',
       statusCode: 0,
     );
   }
