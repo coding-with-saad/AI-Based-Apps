@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 class SecureStorage {
   static const String _keyToken = 'jwt_auth_token';
   static const String _keyUser = 'auth_user_data';
+  static const String _keyBaseUrl = 'custom_base_url';
 
   static Future<void> saveToken(String token) async {
     final prefs = await SharedPreferences.getInstance();
@@ -29,6 +30,16 @@ class SecureStorage {
     } catch (_) {
       return null;
     }
+  }
+
+  static Future<void> saveCustomBaseUrl(String url) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_keyBaseUrl, url);
+  }
+
+  static Future<String?> getCustomBaseUrl() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getString(_keyBaseUrl);
   }
 
   static Future<void> clearAll() async {

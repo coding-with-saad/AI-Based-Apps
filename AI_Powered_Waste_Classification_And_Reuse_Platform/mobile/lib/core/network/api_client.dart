@@ -23,6 +23,16 @@ class ApiClient {
     return headers;
   }
 
+  Future<bool> checkHealth() async {
+    try {
+      final uri = Uri.parse('${EnvConfig.baseUrl}/health');
+      final response = await _client.get(uri).timeout(const Duration(seconds: 4));
+      return response.statusCode == 200 || response.statusCode == 503;
+    } catch (_) {
+      return false;
+    }
+  }
+
   Future<dynamic> get(String endpoint, {bool requiresAuth = true}) async {
     final uri = Uri.parse('${EnvConfig.baseUrl}$endpoint');
     final headers = await _getHeaders(requiresAuth: requiresAuth);
