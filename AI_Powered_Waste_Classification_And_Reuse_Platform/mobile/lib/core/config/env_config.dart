@@ -1,20 +1,33 @@
 import 'package:flutter/foundation.dart';
+import '../storage/secure_storage.dart';
 
 enum Environment { dev, staging, prod }
 
 class EnvConfig {
   static Environment environment = Environment.dev;
+  static String _overrideBaseUrl = '';
 
-  // Configurable host IP for physical device testing on local Wi-Fi LAN
-  static String customLanIp = '';
+  static Future<void> loadCustomBaseUrl() async {
+    final savedUrl = await SecureStorage.getCustomBaseUrl();
+    if (savedUrl != null && savedUrl.isNotEmpty) {
+      _overrideBaseUrl = savedUrl;
+    }
+  }
 
-  /// Resolves appropriate base URL depending on target device/platform.
-  /// - Android Emulator: 10.0.2.2:5000
-  /// - Physical Phone on LAN: customLanIp:5000
-  /// - Web / Windows Desktop / iOS Simulator: localhost:5000
+  static Future<void> setCustomBaseUrl(String url) async {
+    _overrideBaseUrl = url.trim();
+    await SecureStorage.saveCustomBaseUrl(_overrideBaseUrl);
+  }
+
+  /// Resolves target base URL:
+  /// 1. Custom Overridden Base URL (for physical TECNO phone on Wi-Fi)
+  /// 2. Android Emulator (http://10.0.2.2:5000/api/v1)
+  /// 3. Web / Windows Desktop (http://localhost:5000/api/v1)
   static String get baseUrl {
-    if (customLanIp.isNotEmpty) {
-      return 'http://$customLanIp:5000/api/v1';
+    if (_overrideBaseUrl.isNotEmpty) {
+      return _overrideBaseUrl.endsWith('/api/v1')
+          ? _overrideBaseUrl
+          : 'http://$_overrideBaseUrl:5000/api/v1';
     }
 
     if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
@@ -24,5 +37,6 @@ class EnvConfig {
     return 'http://localhost:5000/api/v1';
   }
 
-  static const Duration requestTimeout = Duration(seconds: 15);
+  static const Duration requestTimeout = Duration(seconds: 10);
+  static const int maxRetries = 2;
 }
