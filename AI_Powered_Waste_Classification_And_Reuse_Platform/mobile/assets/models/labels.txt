@@ -1,0 +1,10 @@
+Batteries
+Cardboard
+Clothes
+Glass
+Metal
+Mixed Trash
+Organic
+Paper
+Plastic
+Shoes
