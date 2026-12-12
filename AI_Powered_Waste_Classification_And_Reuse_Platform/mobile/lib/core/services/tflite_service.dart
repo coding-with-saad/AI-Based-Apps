@@ -80,7 +80,8 @@ class TfliteService {
     final resizedImage = img.copyResize(decodedImage, width: 224, height: 224);
 
     if (resizedImage.width != 224 || resizedImage.height != 224) {
-      throw Exception('Preprocessing resize failed: expected 224x224 RGB tensor.');
+      throw Exception(
+          'Preprocessing resize failed: expected 224x224 RGB tensor.');
     }
 
     // Process float32 input tensor [1, 224, 224, 3]
