@@ -35,5 +35,10 @@ public final class GeneratedPluginRegistrant {
     } catch (Exception e) {
       Log.e(TAG, "Error registering plugin shared_preferences_android, io.flutter.plugins.sharedpreferences.SharedPreferencesPlugin", e);
     }
+    try {
+      flutterEngine.getPlugins().add(new com.a5starcompany.com.ng.tflite_flutter_plus.TfliteFlutterPlusPlugin());
+    } catch (Exception e) {
+      Log.e(TAG, "Error registering plugin tflite_flutter_plus, com.a5starcompany.com.ng.tflite_flutter_plus.TfliteFlutterPlusPlugin", e);
+    }
   }
 }
