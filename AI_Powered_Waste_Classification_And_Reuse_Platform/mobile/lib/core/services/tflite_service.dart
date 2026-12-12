@@ -1,7 +1,7 @@
 import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:image/image.dart' as img;
-import 'package:tflite_flutter/tflite_flutter.dart';
+import 'package:tflite_flutter_plus/tflite_flutter_plus.dart';
 
 class PredictionResult {
   final String label;
@@ -51,7 +51,7 @@ class TfliteService {
             'Invalid labels count: expected 10 categories, found ${_labels.length}.');
       }
 
-      // 2. Load TFLite Model using genuine tflite_flutter Interpreter
+      // 2. Load TFLite Model using genuine tflite_flutter_plus Interpreter
       try {
         _interpreter = await Interpreter.fromAsset(
             'assets/models/garbage_classifier.tflite');
