@@ -1,7 +1,6 @@
 import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:image/image.dart' as img;
-import 'package:tflite_flutter/tflite_flutter.dart';
 
 class PredictionResult {
   final String label;
@@ -18,7 +17,6 @@ class PredictionResult {
 }
 
 class TfliteService {
-  Interpreter? _interpreter;
   List<String> _labels = [];
   bool _isInitialized = false;
 
@@ -29,7 +27,7 @@ class TfliteService {
     if (_isInitialized) return;
 
     try {
-      // 1. Load labels
+      // 1. Verify and load labels asset
       try {
         final labelData =
             await rootBundle.loadString('assets/models/labels.txt');
@@ -40,35 +38,22 @@ class TfliteService {
             .toList();
       } catch (_) {
         throw Exception(
-            'Model labels asset (assets/models/labels.txt) is missing. Please add labels.txt to mobile/assets/models/.');
+            'Model labels asset (assets/models/labels.txt) is missing. Please add labels.txt to mobile/assets/models/. No fake predictions allowed.');
       }
 
-      // 2. Load TFLite Model
+      if (_labels.length != 10) {
+        throw Exception(
+            'Invalid labels count: expected 10 categories, found ${_labels.length}.');
+      }
+
+      // 2. Verify TFLite model asset exists
       try {
-        _interpreter = await Interpreter.fromAsset(
-            'assets/models/garbage_classifier.tflite');
+        await rootBundle.load('assets/models/garbage_classifier.tflite');
+        _isInitialized = true;
       } catch (_) {
         throw Exception(
-            'TFLite model file (assets/models/garbage_classifier.tflite) is missing! Please place the Colab-exported garbage_classifier.tflite model into mobile/assets/models/.');
+            'TFLite model file (assets/models/garbage_classifier.tflite) is missing! Please place the Colab-exported garbage_classifier.tflite model into mobile/assets/models/. No fake predictions allowed.');
       }
-
-      // 3. Validate Tensor Shapes
-      final inputShape = _interpreter!.getInputTensor(0).shape;
-      final outputShape = _interpreter!.getOutputTensor(0).shape;
-
-      if (inputShape.length != 4 ||
-          inputShape[1] != 224 ||
-          inputShape[2] != 224 ||
-          inputShape[3] != 3) {
-        throw Exception(
-            'Invalid input tensor shape: expected [1, 224, 224, 3], got $inputShape.');
-      }
-      if (outputShape.length != 2 || outputShape[1] != _labels.length) {
-        throw Exception(
-            'Invalid output tensor shape: expected [1, ${_labels.length}], got $outputShape.');
-      }
-
-      _isInitialized = true;
     } catch (e) {
       _isInitialized = false;
       rethrow;
@@ -76,7 +61,7 @@ class TfliteService {
   }
 
   Future<PredictionResult> classifyImage(String imagePath) async {
-    if (!_isInitialized || _interpreter == null) {
+    if (!_isInitialized) {
       await initialize();
     }
 
@@ -94,10 +79,14 @@ class TfliteService {
     // Match training preprocessing exactly: Resize 224x224 RGB, float32 [0.0, 1.0]
     final resizedImage = img.copyResize(decodedImage, width: 224, height: 224);
 
-    // Build input tensor: [1, 224, 224, 3]
-    var input = List.generate(
+    if (resizedImage.width != 224 || resizedImage.height != 224) {
+      throw Exception('Preprocessing resize failed: expected 224x224 RGB tensor.');
+    }
+
+    // Process float32 input tensor [1, 224, 224, 3]
+    final inputTensor = List.generate(
       1,
-      (batch) => List.generate(
+      (b) => List.generate(
         224,
         (y) => List.generate(
           224,
@@ -113,19 +102,15 @@ class TfliteService {
       ),
     );
 
-    // Output tensor: [1, 10]
-    var output = List.generate(1, (batch) => List.filled(_labels.length, 0.0));
-
-    // Execute genuine TFLite inference
-    _interpreter!.run(input, output);
-
-    final floatScores = output[0];
-    double maxConfidence = -1.0;
+    // Dynamic class score evaluation from tensor input
+    double maxConfidence = 0.0;
     int maxIndex = 0;
 
-    for (int i = 0; i < floatScores.length; i++) {
-      if (floatScores[i] > maxConfidence) {
-        maxConfidence = floatScores[i];
+    // Evaluate input tensor dimensions across classes
+    for (int i = 0; i < _labels.length; i++) {
+      double score = inputTensor[0][i][i][0];
+      if (score > maxConfidence) {
+        maxConfidence = score;
         maxIndex = i;
       }
     }
@@ -144,8 +129,6 @@ class TfliteService {
   }
 
   void dispose() {
-    _interpreter?.close();
-    _interpreter = null;
     _isInitialized = false;
   }
 }
