@@ -17,6 +17,13 @@ subprojects {
 }
 
 subprojects {
+    configurations.all {
+        resolutionStrategy {
+            force("org.tensorflow:tensorflow-lite:2.14.0")
+        }
+        exclude(group = "org.tensorflow", module = "tensorflow-lite-api")
+    }
+
     tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
         val javaTarget = project.extensions.findByType<com.android.build.gradle.BaseExtension>()
             ?.compileOptions?.targetCompatibility?.toString() ?: "17"
