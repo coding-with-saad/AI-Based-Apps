@@ -17,14 +17,9 @@ subprojects {
 }
 
 subprojects {
-    plugins.withType<com.android.build.gradle.api.AndroidBasePlugin> {
-        val android = project.extensions.getByName("android") as com.android.build.gradle.BaseExtension
-        android.compileOptions.sourceCompatibility = JavaVersion.VERSION_17
-        android.compileOptions.targetCompatibility = JavaVersion.VERSION_17
-    }
     tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
         compilerOptions {
-            jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+            jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_1_8)
         }
     }
 }
