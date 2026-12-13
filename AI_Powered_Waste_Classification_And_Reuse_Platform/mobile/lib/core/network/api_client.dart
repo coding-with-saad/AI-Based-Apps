@@ -28,9 +28,8 @@ class ApiClient {
   Future<bool> checkHealth() async {
     try {
       final uri = Uri.parse('${EnvConfig.baseUrl}/health');
-      final response = await _client
-          .get(uri)
-          .timeout(const Duration(seconds: 4));
+      final response =
+          await _client.get(uri).timeout(const Duration(seconds: 4));
       return response.statusCode == 200 || response.statusCode == 503;
     } catch (_) {
       return false;

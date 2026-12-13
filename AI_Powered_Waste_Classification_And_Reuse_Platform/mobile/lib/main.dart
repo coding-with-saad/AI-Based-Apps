@@ -77,7 +77,9 @@ class _SplashLandingScreenState extends State<SplashLandingScreen> {
               Text(
                 'GreenGuardian AI',
                 textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.displayMedium
+                style: Theme.of(context)
+                    .textTheme
+                    .displayMedium
                     ?.copyWith(color: AppColors.forestGreen),
               ),
               const SizedBox(height: 8),

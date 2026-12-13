@@ -15,8 +15,10 @@ class SafetyCheckerScreen extends StatelessWidget {
           'Chemical leak, toxic heavy metal exposure, or thermal fire hazard.',
       'prohibited':
           'Never cut, crush, burn, or attempt DIY upcycling with batteries.',
-      'handling': 'Store in a dry, non-conductive container. Cover terminals with electrical tape.',
-      'disposal': 'Deliver to municipal hazardous waste collection or battery recycling drop-off bins.',
+      'handling':
+          'Store in a dry, non-conductive container. Cover terminals with electrical tape.',
+      'disposal':
+          'Deliver to municipal hazardous waste collection or battery recycling drop-off bins.',
     },
     {
       'category': 'Broken Glass',
@@ -24,8 +26,10 @@ class SafetyCheckerScreen extends StatelessWidget {
       'risk': 'Puncture wounds and severe cut lacerations.',
       'prohibited':
           'Never place loose broken glass directly into plastic trash bags.',
-      'handling': 'Wear thick cut-resistant gloves and safety goggles. Sweep small pieces into cardboard.',
-      'disposal': 'Wrap securely in rigid cardboard box, seal with tape, label BROKEN GLASS, and dispose per municipal guidelines.',
+      'handling':
+          'Wear thick cut-resistant gloves and safety goggles. Sweep small pieces into cardboard.',
+      'disposal':
+          'Wrap securely in rigid cardboard box, seal with tape, label BROKEN GLASS, and dispose per municipal guidelines.',
     },
   ];
 
