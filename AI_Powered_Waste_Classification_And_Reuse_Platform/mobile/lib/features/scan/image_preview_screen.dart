@@ -1,5 +1,7 @@
 import 'dart:io';
+
 import 'package:flutter/material.dart';
+
 import '../../core/widgets/app_app_bar.dart';
 import '../../core/widgets/app_button.dart';
 
@@ -21,10 +23,7 @@ class ImagePreviewScreen extends StatelessWidget {
               Expanded(
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(16),
-                  child: Image.file(
-                    File(imagePath),
-                    fit: BoxFit.cover,
-                  ),
+                  child: Image.file(File(imagePath), fit: BoxFit.cover),
                 ),
               ),
               const SizedBox(height: 24),
@@ -34,8 +33,10 @@ class ImagePreviewScreen extends StatelessWidget {
                 onPressed: () {
                   ScaffoldMessenger.of(context).showSnackBar(
                     const SnackBar(
-                        content: Text(
-                            'AI Classifier analysis simulation triggered!')),
+                      content: Text(
+                        'AI Classifier analysis simulation triggered!',
+                      ),
+                    ),
                   );
                 },
               ),

@@ -1,4 +1,5 @@
 import 'dart:io';
+
 import 'package:flutter/services.dart';
 import 'package:image/image.dart' as img;
 import 'package:tflite_flutter/tflite_flutter.dart';
@@ -34,8 +35,9 @@ class TfliteService {
     try {
       // 1. Load labels file from Flutter assets
       try {
-        final labelData =
-            await rootBundle.loadString('assets/models/labels.txt');
+        final labelData = await rootBundle.loadString(
+          'assets/models/labels.txt',
+        );
         _labels = labelData
             .split('\n')
             .map((l) => l.trim())
@@ -43,21 +45,25 @@ class TfliteService {
             .toList();
       } catch (e) {
         throw Exception(
-            'Model labels asset (assets/models/labels.txt) could not be loaded: $e');
+          'Model labels asset (assets/models/labels.txt) could not be loaded: $e',
+        );
       }
 
       if (_labels.length != 10) {
         throw Exception(
-            'Invalid labels count: expected 10 categories, found ${_labels.length}.');
+          'Invalid labels count: expected 10 categories, found ${_labels.length}.',
+        );
       }
 
       // 2. Load TFLite Model using genuine tflite_flutter Interpreter
       try {
         _interpreter = await Interpreter.fromAsset(
-            'assets/models/garbage_classifier.tflite');
+          'assets/models/garbage_classifier.tflite',
+        );
       } catch (e) {
         throw Exception(
-            'TFLite model file (assets/models/garbage_classifier.tflite) could not be loaded: $e');
+          'TFLite model file (assets/models/garbage_classifier.tflite) could not be loaded: $e',
+        );
       }
 
       // 3. Inspect and validate tensor shapes
@@ -69,12 +75,14 @@ class TfliteService {
           inputShape[2] != 224 ||
           inputShape[3] != 3) {
         throw Exception(
-            'Invalid input tensor shape: expected [1, 224, 224, 3], got $inputShape.');
+          'Invalid input tensor shape: expected [1, 224, 224, 3], got $inputShape.',
+        );
       }
 
       if (outputShape.length != 2 || outputShape[1] != _labels.length) {
         throw Exception(
-            'Invalid output tensor shape: expected [1, ${_labels.length}], got $outputShape.');
+          'Invalid output tensor shape: expected [1, ${_labels.length}], got $outputShape.',
+        );
       }
 
       _isInitialized = true;
@@ -110,17 +118,10 @@ class TfliteService {
       1,
       (batch) => List.generate(
         224,
-        (y) => List.generate(
-          224,
-          (x) {
-            final pixel = resizedImage.getPixel(x, y);
-            return [
-              pixel.r / 255.0,
-              pixel.g / 255.0,
-              pixel.b / 255.0,
-            ];
-          },
-        ),
+        (y) => List.generate(224, (x) {
+          final pixel = resizedImage.getPixel(x, y);
+          return [pixel.r / 255.0, pixel.g / 255.0, pixel.b / 255.0];
+        }),
       ),
     );
 
@@ -148,7 +149,8 @@ class TfliteService {
 
     if (maxIndex < 0 || maxIndex >= _labels.length) {
       throw Exception(
-          'Failed to resolve predicted class index from model output.');
+        'Failed to resolve predicted class index from model output.',
+      );
     }
 
     final predictedLabel = _labels[maxIndex];

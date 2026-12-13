@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import 'app_colors.dart';
 import 'app_radii.dart';
 import 'app_typography.dart';
@@ -70,9 +71,10 @@ class AppTheme {
         indicatorColor: AppColors.lightMint,
         labelTextStyle: WidgetStateProperty.all(
           const TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.w600,
-              color: AppColors.forestGreen),
+            fontSize: 12,
+            fontWeight: FontWeight.w600,
+            color: AppColors.forestGreen,
+          ),
         ),
       ),
     );

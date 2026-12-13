@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
 import '../../core/theme/app_colors.dart';
 import '../../core/widgets/app_app_bar.dart';
 import '../../core/widgets/app_button.dart';
@@ -33,7 +34,9 @@ class ProfileScreen extends StatelessWidget {
                   Text(
                     user?['username'] ?? 'Eco Warrior',
                     style: const TextStyle(
-                        fontSize: 20, fontWeight: FontWeight.bold),
+                      fontSize: 20,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                   const SizedBox(height: 4),
                   Text(
@@ -49,9 +52,10 @@ class ProfileScreen extends StatelessWidget {
                       Text(
                         'Eco Points: ${user?['eco_points'] ?? 0}',
                         style: const TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.bold,
-                            color: AppColors.emeraldGreen),
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                          color: AppColors.emeraldGreen,
+                        ),
                       ),
                     ],
                   ),

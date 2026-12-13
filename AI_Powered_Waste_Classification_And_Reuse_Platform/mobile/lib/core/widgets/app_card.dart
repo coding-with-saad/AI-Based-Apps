@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../theme/app_colors.dart';
 import '../theme/app_radii.dart';
 
@@ -31,7 +32,7 @@ class AppCard extends StatelessWidget {
                   color: Colors.black.withValues(alpha: 0.05),
                   blurRadius: elevation * 4,
                   offset: Offset(0, elevation),
-                )
+                ),
               ]
             : null,
         border: Border.all(color: AppColors.dividerColor, width: 0.8),

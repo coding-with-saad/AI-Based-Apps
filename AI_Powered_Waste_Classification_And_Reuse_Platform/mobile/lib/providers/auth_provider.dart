@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+
 import '../core/network/api_client.dart';
 import '../core/network/api_error.dart';
 import '../core/storage/secure_storage.dart';
@@ -81,11 +82,7 @@ class AuthProvider extends ChangeNotifier {
     try {
       final response = await _apiClient.post(
         '/auth/signup',
-        body: {
-          'username': username,
-          'email': email,
-          'password': password,
-        },
+        body: {'username': username, 'email': email, 'password': password},
         requiresAuth: false,
       );
 

@@ -1,5 +1,7 @@
 import 'dart:convert';
+
 import 'package:http/http.dart' as http;
+
 import '../config/env_config.dart';
 import '../storage/secure_storage.dart';
 import 'api_error.dart';
@@ -26,8 +28,9 @@ class ApiClient {
   Future<bool> checkHealth() async {
     try {
       final uri = Uri.parse('${EnvConfig.baseUrl}/health');
-      final response =
-          await _client.get(uri).timeout(const Duration(seconds: 4));
+      final response = await _client
+          .get(uri)
+          .timeout(const Duration(seconds: 4));
       return response.statusCode == 200 || response.statusCode == 503;
     } catch (_) {
       return false;
@@ -48,15 +51,21 @@ class ApiClient {
     }
   }
 
-  Future<dynamic> post(String endpoint,
-      {dynamic body, bool requiresAuth = true}) async {
+  Future<dynamic> post(
+    String endpoint, {
+    dynamic body,
+    bool requiresAuth = true,
+  }) async {
     final uri = Uri.parse('${EnvConfig.baseUrl}$endpoint');
     final headers = await _getHeaders(requiresAuth: requiresAuth);
 
     try {
       final response = await _client
-          .post(uri,
-              headers: headers, body: body != null ? jsonEncode(body) : null)
+          .post(
+            uri,
+            headers: headers,
+            body: body != null ? jsonEncode(body) : null,
+          )
           .timeout(EnvConfig.requestTimeout);
       return _processResponse(response);
     } catch (e) {
@@ -64,15 +73,21 @@ class ApiClient {
     }
   }
 
-  Future<dynamic> put(String endpoint,
-      {dynamic body, bool requiresAuth = true}) async {
+  Future<dynamic> put(
+    String endpoint, {
+    dynamic body,
+    bool requiresAuth = true,
+  }) async {
     final uri = Uri.parse('${EnvConfig.baseUrl}$endpoint');
     final headers = await _getHeaders(requiresAuth: requiresAuth);
 
     try {
       final response = await _client
-          .put(uri,
-              headers: headers, body: body != null ? jsonEncode(body) : null)
+          .put(
+            uri,
+            headers: headers,
+            body: body != null ? jsonEncode(body) : null,
+          )
           .timeout(EnvConfig.requestTimeout);
       return _processResponse(response);
     } catch (e) {

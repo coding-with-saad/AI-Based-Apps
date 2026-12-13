@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../theme/app_colors.dart';
 import '../theme/app_radii.dart';
 
@@ -27,10 +28,7 @@ class AppChip extends StatelessWidget {
       onTap: onTap,
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-        decoration: BoxDecoration(
-          color: bg,
-          borderRadius: AppRadii.borderSm,
-        ),
+        decoration: BoxDecoration(color: bg, borderRadius: AppRadii.borderSm),
         child: Text(
           label,
           style: TextStyle(

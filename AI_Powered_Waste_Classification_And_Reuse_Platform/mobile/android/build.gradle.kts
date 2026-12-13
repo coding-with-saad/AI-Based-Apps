@@ -18,10 +18,8 @@ subprojects {
 
 subprojects {
     configurations.all {
-        resolutionStrategy {
-            force("org.tensorflow:tensorflow-lite:2.14.0")
-        }
         exclude(group = "org.tensorflow", module = "tensorflow-lite-api")
+        exclude(group = "org.tensorflow", module = "tensorflow-lite-gpu")
     }
 
     tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {

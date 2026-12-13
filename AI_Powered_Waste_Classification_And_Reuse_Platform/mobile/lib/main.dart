@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
 import 'core/theme/app_colors.dart';
 import 'core/theme/app_theme.dart';
 import 'core/widgets/app_app_bar.dart';
@@ -76,9 +77,8 @@ class _SplashLandingScreenState extends State<SplashLandingScreen> {
               Text(
                 'GreenGuardian AI',
                 textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.displayMedium?.copyWith(
-                      color: AppColors.forestGreen,
-                    ),
+                style: Theme.of(context).textTheme.displayMedium
+                    ?.copyWith(color: AppColors.forestGreen),
               ),
               const SizedBox(height: 8),
               Text(
@@ -89,15 +89,19 @@ class _SplashLandingScreenState extends State<SplashLandingScreen> {
               const SizedBox(height: 48),
               if (authProvider.isLoading)
                 const Center(
-                  child:
-                      CircularProgressIndicator(color: AppColors.forestGreen),
+                  child: CircularProgressIndicator(
+                    color: AppColors.forestGreen,
+                  ),
                 )
               else if (authProvider.isAuthenticated)
                 AppCard(
                   child: Column(
                     children: [
-                      const Icon(Icons.check_circle_rounded,
-                          color: AppColors.successGreen, size: 40),
+                      const Icon(
+                        Icons.check_circle_rounded,
+                        color: AppColors.successGreen,
+                        size: 40,
+                      ),
                       const SizedBox(height: 12),
                       Text(
                         'Welcome Back, ${authProvider.currentUser?['username'] ?? 'User'}!',
@@ -124,7 +128,9 @@ class _SplashLandingScreenState extends State<SplashLandingScreen> {
                       const Text(
                         'Join GreenGuardian AI',
                         style: TextStyle(
-                            fontSize: 18, fontWeight: FontWeight.bold),
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                       const SizedBox(height: 8),
                       const Text(
@@ -133,10 +139,7 @@ class _SplashLandingScreenState extends State<SplashLandingScreen> {
                         style: TextStyle(color: AppColors.textSecondary),
                       ),
                       const SizedBox(height: 20),
-                      AppButton(
-                        text: 'Get Started',
-                        onPressed: () {},
-                      ),
+                      AppButton(text: 'Get Started', onPressed: () {}),
                     ],
                   ),
                 ),

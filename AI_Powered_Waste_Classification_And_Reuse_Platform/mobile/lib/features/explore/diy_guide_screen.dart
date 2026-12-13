@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../../core/theme/app_colors.dart';
 import '../../core/widgets/app_app_bar.dart';
 import '../../core/widgets/app_button.dart';
@@ -18,7 +19,7 @@ class _DiyGuideScreenState extends State<DiyGuideScreen> {
   final List<String> _steps = [
     'Cut the plastic bottle in half horizontally using clean scissors.',
     'Thread cotton string through the bottle cap hole so it hangs down into the lower reservoir.',
-    'Invert the top half into the bottom base and fill with potting soil and seeds.'
+    'Invert the top half into the bottom base and fill with potting soil and seeds.',
   ];
 
   @override
@@ -40,7 +41,9 @@ class _DiyGuideScreenState extends State<DiyGuideScreen> {
               Text(
                 'Step ${_currentStep + 1} of ${_steps.length}',
                 style: const TextStyle(
-                    fontWeight: FontWeight.bold, color: AppColors.emeraldGreen),
+                  fontWeight: FontWeight.bold,
+                  color: AppColors.emeraldGreen,
+                ),
               ),
               const SizedBox(height: 12),
               Expanded(
@@ -50,9 +53,10 @@ class _DiyGuideScreenState extends State<DiyGuideScreen> {
                       _steps[_currentStep],
                       textAlign: TextAlign.center,
                       style: const TextStyle(
-                          fontSize: 20,
-                          fontWeight: FontWeight.w600,
-                          height: 1.4),
+                        fontSize: 20,
+                        fontWeight: FontWeight.w600,
+                        height: 1.4,
+                      ),
                     ),
                   ),
                 ),
@@ -80,8 +84,10 @@ class _DiyGuideScreenState extends State<DiyGuideScreen> {
                         if (_currentStep < _steps.length - 1) {
                           setState(() => _currentStep++);
                         } else {
-                          AppSnackbar.showSuccess(context,
-                              'Project marked as completed! Eco points added.');
+                          AppSnackbar.showSuccess(
+                            context,
+                            'Project marked as completed! Eco points added.',
+                          );
                           Navigator.pop(context);
                         }
                       },

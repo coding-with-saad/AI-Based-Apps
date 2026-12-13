@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../../core/theme/app_colors.dart';
 import '../../core/widgets/app_app_bar.dart';
 import '../../core/widgets/app_button.dart';
@@ -27,15 +28,19 @@ class IdeaDetailsScreen extends StatelessWidget {
                   backgroundColor: Color(0xFFFFEBEE),
                   child: Row(
                     children: [
-                      Icon(Icons.warning_amber_rounded,
-                          color: AppColors.errorRed, size: 36),
+                      Icon(
+                        Icons.warning_amber_rounded,
+                        color: AppColors.errorRed,
+                        size: 36,
+                      ),
                       SizedBox(width: 12),
                       Expanded(
                         child: Text(
                           'Hazardous Material Safety Notice: DIY upcycling is prohibited for batteries, chemicals, and e-waste.',
                           style: TextStyle(
-                              color: AppColors.errorRed,
-                              fontWeight: FontWeight.bold),
+                            color: AppColors.errorRed,
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
                       ),
                     ],
@@ -48,17 +53,19 @@ class IdeaDetailsScreen extends StatelessWidget {
                     ? 'Hazardous Safe Disposal Notice'
                     : 'Self-Watering Bottle Planter',
                 style: const TextStyle(
-                    fontSize: 24,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.textPrimary),
+                  fontSize: 24,
+                  fontWeight: FontWeight.bold,
+                  color: AppColors.textPrimary,
+                ),
               ),
               const SizedBox(height: 12),
               const Text(
                 'Transparent Reuse Match Score: 92% (Compatible material, beginner friendly, free cost band). Note: Match score is distinct from CNN confidence.',
                 style: TextStyle(
-                    color: AppColors.emeraldGreen,
-                    fontWeight: FontWeight.w600,
-                    height: 1.4),
+                  color: AppColors.emeraldGreen,
+                  fontWeight: FontWeight.w600,
+                  height: 1.4,
+                ),
               ),
               const SizedBox(height: 20),
               const Text(
@@ -67,7 +74,8 @@ class IdeaDetailsScreen extends StatelessWidget {
               ),
               const SizedBox(height: 8),
               const Text(
-                  '• 1 Plastic Bottle\n• Cotton String\n• Potting Soil\n• Scissors'),
+                '• 1 Plastic Bottle\n• Cotton String\n• Potting Soil\n• Scissors',
+              ),
               const SizedBox(height: 24),
               if (!isHazardous)
                 AppButton(
@@ -76,9 +84,7 @@ class IdeaDetailsScreen extends StatelessWidget {
                   onPressed: () {
                     Navigator.push(
                       context,
-                      MaterialPageRoute(
-                        builder: (_) => const DiyGuideScreen(),
-                      ),
+                      MaterialPageRoute(builder: (_) => const DiyGuideScreen()),
                     );
                   },
                 ),

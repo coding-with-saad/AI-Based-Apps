@@ -23,8 +23,8 @@ void main() {
         'success': false,
         'error': {
           'code': 'UNAUTHORIZED',
-          'message': 'Invalid authentication token'
-        }
+          'message': 'Invalid authentication token',
+        },
       };
       final error = ApiError.fromJson(json, 401);
       expect(error.code, 'UNAUTHORIZED');

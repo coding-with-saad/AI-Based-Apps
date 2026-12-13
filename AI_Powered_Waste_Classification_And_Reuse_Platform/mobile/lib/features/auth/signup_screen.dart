@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
 import '../../core/widgets/app_app_bar.dart';
 import '../../core/widgets/app_button.dart';
 import '../../core/widgets/app_text_field.dart';
@@ -37,11 +38,13 @@ class _SignupScreenState extends State<SignupScreen> {
     final password = _passwordController.text;
 
     setState(() {
-      _usernameError =
-          username.length < 3 ? 'Username must be at least 3 chars' : null;
+      _usernameError = username.length < 3
+          ? 'Username must be at least 3 chars'
+          : null;
       _emailError = email.isEmpty ? 'Email is required' : null;
-      _passwordError =
-          password.length < 6 ? 'Password must be at least 6 chars' : null;
+      _passwordError = password.length < 6
+          ? 'Password must be at least 6 chars'
+          : null;
     });
 
     if (_usernameError != null ||
@@ -64,7 +67,9 @@ class _SignupScreenState extends State<SignupScreen> {
       );
     } else {
       AppSnackbar.showError(
-          context, authProvider.errorMessage ?? 'Signup failed');
+        context,
+        authProvider.errorMessage ?? 'Signup failed',
+      );
     }
   }
 

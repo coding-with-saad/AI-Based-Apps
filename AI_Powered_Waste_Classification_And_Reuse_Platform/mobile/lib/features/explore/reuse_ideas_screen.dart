@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../../core/theme/app_colors.dart';
 import '../../core/widgets/app_app_bar.dart';
 import '../../core/widgets/app_card.dart';
@@ -22,8 +23,7 @@ class _ReuseIdeasScreenState extends State<ReuseIdeasScreen> {
       'id': 'idea_plastic_1',
       'category': 'Plastic',
       'title': 'Self-Watering Bottle Planter',
-      'explanation':
-          'Transform empty plastic beverage bottles into self-watering planters.',
+      'explanation': 'Transform empty plastic beverage bottles into self-watering planters.',
       'difficulty': 'Easy',
       'time_band': '20-30 mins',
       'cost_band': 'Free',
@@ -64,10 +64,12 @@ class _ReuseIdeasScreenState extends State<ReuseIdeasScreen> {
     final filteredIdeas = _selectedCategory == null
         ? _mockIdeas
         : _mockIdeas
-            .where((i) =>
-                i['category'].toString().toLowerCase() ==
-                _selectedCategory!.toLowerCase())
-            .toList();
+              .where(
+                (i) =>
+                    i['category'].toString().toLowerCase() ==
+                    _selectedCategory!.toLowerCase(),
+              )
+              .toList();
 
     return Scaffold(
       appBar: const AppAppBar(title: 'Curated Reuse Ideas'),
@@ -155,8 +157,9 @@ class _ReuseIdeasScreenState extends State<ReuseIdeasScreen> {
                               Text(
                                 idea['difficulty'],
                                 style: const TextStyle(
-                                    fontWeight: FontWeight.w600,
-                                    color: AppColors.textSecondary),
+                                  fontWeight: FontWeight.w600,
+                                  color: AppColors.textSecondary,
+                                ),
                               ),
                             ],
                           ),
@@ -164,13 +167,16 @@ class _ReuseIdeasScreenState extends State<ReuseIdeasScreen> {
                           Text(
                             idea['title'],
                             style: const TextStyle(
-                                fontSize: 18, fontWeight: FontWeight.bold),
+                              fontSize: 18,
+                              fontWeight: FontWeight.bold,
+                            ),
                           ),
                           const SizedBox(height: 4),
                           Text(
                             idea['explanation'],
-                            style:
-                                const TextStyle(color: AppColors.textSecondary),
+                            style: const TextStyle(
+                              color: AppColors.textSecondary,
+                            ),
                           ),
                         ],
                       ),
