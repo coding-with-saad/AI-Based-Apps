@@ -19,7 +19,7 @@ subprojects {
 subprojects {
     plugins.withType<com.android.build.gradle.api.AndroidBasePlugin> {
         val android = project.extensions.getByName("android") as com.android.build.gradle.BaseExtension
-        android.compileSdkVersion(35)
+        android.compileSdkVersion(36)
     }
 
     configurations.all {
