@@ -147,7 +147,8 @@ class TfliteService {
     }
 
     if (maxIndex < 0 || maxIndex >= _labels.length) {
-      throw Exception('Failed to resolve predicted class index from model output.');
+      throw Exception(
+          'Failed to resolve predicted class index from model output.');
     }
 
     final predictedLabel = _labels[maxIndex];
