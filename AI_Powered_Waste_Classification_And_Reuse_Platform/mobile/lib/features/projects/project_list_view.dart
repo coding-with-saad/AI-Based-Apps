@@ -5,7 +5,6 @@ import '../../core/theme/app_colors.dart';
 import '../../core/widgets/app_button.dart';
 import '../../core/widgets/app_card.dart';
 import '../../core/widgets/app_loading_indicator.dart';
-import '../../core/widgets/app_text_field.dart';
 
 class ProjectListView extends StatefulWidget {
   final String targetStatus;
@@ -56,15 +55,18 @@ class _ProjectListViewState extends State<ProjectListView> {
 
       List<Map<String, dynamic>> loadedProjects = [];
       if (data is List) {
-        loadedProjects =
-            data.map((item) => Map<String, dynamic>.from(item)).toList();
+        loadedProjects = data
+            .map((item) => Map<String, dynamic>.from(item))
+            .toList();
       }
 
+      if (!mounted) return;
       setState(() {
         _projects = loadedProjects;
         _isLoading = false;
       });
     } catch (e) {
+      if (!mounted) return;
       setState(() {
         _errorMessage = e.toString().replaceAll('Exception: ', '');
         _isLoading = false;
@@ -78,37 +80,36 @@ class _ProjectListViewState extends State<ProjectListView> {
     String newStatus,
   ) async {
     try {
-      await _apiClient.put(
-        '/projects/$projectId',
-        body: {'status': newStatus},
+      await _apiClient.put('/projects/$projectId', body: {'status': newStatus});
+      if (!mounted) return;
+      final statusText = newStatus == 'completed'
+          ? 'Completed'
+          : 'Reopened as In Progress';
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Project "$currentTitle" marked as $statusText.'),
+          backgroundColor: AppColors.forestGreen,
+        ),
       );
-      if (mounted) {
-        final statusText =
-            newStatus == 'completed' ? 'Completed' : 'Reopened as In Progress';
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('Project "$currentTitle" marked as $statusText.'),
-            backgroundColor: AppColors.forestGreen,
-          ),
-        );
-      }
       _fetchProjects();
     } catch (e) {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('Failed to update project: $e'),
-            backgroundColor: AppColors.errorRed,
-          ),
-        );
-      }
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Failed to update project: $e'),
+          backgroundColor: AppColors.errorRed,
+        ),
+      );
     }
   }
 
-  Future<void> _showCreateOrEditDialog({Map<String, dynamic>? existingProject}) async {
+  Future<void> _showCreateOrEditDialog({
+    Map<String, dynamic>? existingProject,
+  }) async {
     final isEdit = existingProject != null;
     final projectId = isEdit
-        ? (existingProject['_id']?.toString() ?? existingProject['id']?.toString())
+        ? (existingProject['_id']?.toString() ??
+              existingProject['id']?.toString())
         : null;
 
     final titleController = TextEditingController(
@@ -128,7 +129,9 @@ class _ProjectListViewState extends State<ProjectListView> {
       context: context,
       builder: (dialogContext) => StatefulBuilder(
         builder: (context, setDialogState) => AlertDialog(
-          title: Text(isEdit ? 'Edit Upcycling Project' : 'New Upcycling Project'),
+          title: Text(
+            isEdit ? 'Edit Upcycling Project' : 'New Upcycling Project',
+          ),
           content: SingleChildScrollView(
             child: Form(
               key: formKey,
@@ -136,10 +139,27 @@ class _ProjectListViewState extends State<ProjectListView> {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  AppTextField(
-                    label: 'Project Title',
-                    hint: 'e.g. Self-Watering Bottle Planter',
+                  const Text(
+                    'Project Title',
+                    style: TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.textSecondary,
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  TextFormField(
                     controller: titleController,
+                    decoration: InputDecoration(
+                      hintText: 'e.g. Self-Watering Bottle Planter',
+                      contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 10,
+                      ),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                    ),
                     validator: (val) {
                       if (val == null || val.trim().isEmpty) {
                         return 'Please enter a project title';
@@ -172,10 +192,8 @@ class _ProjectListViewState extends State<ProjectListView> {
                     ),
                     items: _categories
                         .map(
-                          (cat) => DropdownMenuItem(
-                            value: cat,
-                            child: Text(cat),
-                          ),
+                          (cat) =>
+                              DropdownMenuItem(value: cat, child: Text(cat)),
                         )
                         .toList(),
                     onChanged: (val) {
@@ -185,11 +203,28 @@ class _ProjectListViewState extends State<ProjectListView> {
                     },
                   ),
                   const SizedBox(height: 12),
-                  AppTextField(
-                    label: 'Notes & DIY Steps (Optional)',
-                    hint: 'e.g. Cut bottle in half, add cotton wick',
+                  const Text(
+                    'Notes & DIY Steps (Optional)',
+                    style: TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.textSecondary,
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  TextFormField(
                     controller: notesController,
                     maxLines: 3,
+                    decoration: InputDecoration(
+                      hintText: 'e.g. Cut bottle in half, add cotton wick',
+                      contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 10,
+                      ),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                    ),
                   ),
                 ],
               ),
@@ -221,29 +256,27 @@ class _ProjectListViewState extends State<ProjectListView> {
                     Navigator.pop(dialogContext);
                   }
 
-                  if (mounted) {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(
-                        content: Text(
-                          isEdit
-                              ? 'Project updated successfully.'
-                              : 'Project created successfully!',
-                        ),
-                        backgroundColor: AppColors.forestGreen,
+                  if (!mounted) return;
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text(
+                        isEdit
+                            ? 'Project updated successfully.'
+                            : 'Project created successfully!',
                       ),
-                    );
-                  }
+                      backgroundColor: AppColors.forestGreen,
+                    ),
+                  );
 
                   _fetchProjects();
                 } catch (e) {
-                  if (dialogContext.mounted) {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(
-                        content: Text('Failed to save project: $e'),
-                        backgroundColor: AppColors.errorRed,
-                      ),
-                    );
-                  }
+                  if (!mounted) return;
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text('Failed to save project: $e'),
+                      backgroundColor: AppColors.errorRed,
+                    ),
+                  );
                 }
               },
               style: ElevatedButton.styleFrom(
@@ -285,24 +318,22 @@ class _ProjectListViewState extends State<ProjectListView> {
 
     try {
       await _apiClient.delete('/projects/$projectId');
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('Project "$projectTitle" deleted.'),
-            backgroundColor: AppColors.forestGreen,
-          ),
-        );
-      }
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Project "$projectTitle" deleted.'),
+          backgroundColor: AppColors.forestGreen,
+        ),
+      );
       _fetchProjects();
     } catch (e) {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('Failed to delete project: $e'),
-            backgroundColor: AppColors.errorRed,
-          ),
-        );
-      }
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Failed to delete project: $e'),
+          backgroundColor: AppColors.errorRed,
+        ),
+      );
     }
   }
 
@@ -333,7 +364,11 @@ class _ProjectListViewState extends State<ProjectListView> {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const Icon(Icons.error_outline, size: 48, color: AppColors.errorRed),
+              const Icon(
+                Icons.error_outline,
+                size: 48,
+                color: AppColors.errorRed,
+              ),
               const SizedBox(height: 12),
               Text(
                 _errorMessage!,
@@ -341,10 +376,7 @@ class _ProjectListViewState extends State<ProjectListView> {
                 style: const TextStyle(color: AppColors.textSecondary),
               ),
               const SizedBox(height: 16),
-              AppButton(
-                text: 'Retry Loading',
-                onPressed: _fetchProjects,
-              ),
+              AppButton(text: 'Retry Loading', onPressed: _fetchProjects),
             ],
           ),
         ),
@@ -359,9 +391,7 @@ class _ProjectListViewState extends State<ProjectListView> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Icon(
-                isInProgress
-                    ? Icons.handyman_rounded
-                    : Icons.task_alt_rounded,
+                isInProgress ? Icons.handyman_rounded : Icons.task_alt_rounded,
                 size: 56,
                 color: AppColors.forestGreen,
               ),

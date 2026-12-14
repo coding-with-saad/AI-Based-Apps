@@ -106,22 +106,24 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
                 decoration: const InputDecoration(
                   labelText: 'Material Category',
                 ),
-                items: [
-                  'Plastic',
-                  'Cardboard',
-                  'Paper',
-                  'Glass',
-                  'Metal',
-                  'Organic',
-                  'Clothes',
-                  'Shoes',
-                  'Batteries',
-                  'Mixed Trash',
-                ]
-                    .map(
-                      (cat) => DropdownMenuItem(value: cat, child: Text(cat)),
-                    )
-                    .toList(),
+                items:
+                    [
+                          'Plastic',
+                          'Cardboard',
+                          'Paper',
+                          'Glass',
+                          'Metal',
+                          'Organic',
+                          'Clothes',
+                          'Shoes',
+                          'Batteries',
+                          'Mixed Trash',
+                        ]
+                        .map(
+                          (cat) =>
+                              DropdownMenuItem(value: cat, child: Text(cat)),
+                        )
+                        .toList(),
                 onChanged: (val) {
                   if (val != null) setState(() => _selectedCategory = val);
                 },

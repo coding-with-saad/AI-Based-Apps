@@ -25,12 +25,10 @@ class _EcoShoppingScreenState extends State<EcoShoppingScreen> {
       'category': 'Plastic Alternative',
       'benefits':
           'Replaces single-use plastic bottles, durable for years, BPA-free.',
-      'limitations':
-          'Requires energy-intensive initial manufacturing; heavier than plastic.',
+      'limitations': 'Requires energy-intensive initial manufacturing; heavier than plastic.',
       'durability_maintenance':
           'High durability (5+ years). Wash daily with warm soapy water.',
-      'end_of_life':
-          '100% recyclable at end of lifecycle via metal recycling scrap facilities.',
+      'end_of_life': '100% recyclable at end of lifecycle via metal recycling scrap facilities.',
     },
     {
       'title': 'Bamboo Toothbrush',
@@ -40,8 +38,7 @@ class _EcoShoppingScreenState extends State<EcoShoppingScreen> {
           'Bristles (nylon) must be removed before composting handle.',
       'durability_maintenance':
           'Replaced every 3 months. Store in dry area to prevent mold.',
-      'end_of_life':
-          'Handle is industrial/home compostable; remove nylon bristles for plastic waste.',
+      'end_of_life': 'Handle is industrial/home compostable; remove nylon bristles for plastic waste.',
     },
   ];
 
@@ -63,8 +60,9 @@ class _EcoShoppingScreenState extends State<EcoShoppingScreen> {
 
       List<Map<String, dynamic>> loadedData = [];
       if (data is List) {
-        loadedData =
-            data.map((item) => Map<String, dynamic>.from(item)).toList();
+        loadedData = data
+            .map((item) => Map<String, dynamic>.from(item))
+            .toList();
       }
 
       setState(() {
@@ -96,10 +94,12 @@ class _EcoShoppingScreenState extends State<EcoShoppingScreen> {
                 itemBuilder: (context, index) {
                   final item = _items[index];
                   final title = item['title']?.toString() ?? 'Eco Product';
-                  final category = item['category']?.toString() ?? 'Sustainable';
+                  final category =
+                      item['category']?.toString() ?? 'Sustainable';
                   final benefits = item['benefits']?.toString() ?? '';
                   final limitations = item['limitations']?.toString() ?? '';
-                  final maintenance = item['durability_maintenance']?.toString() ??
+                  final maintenance =
+                      item['durability_maintenance']?.toString() ??
                       item['maintenance']?.toString() ??
                       '';
                   final endOfLife = item['end_of_life']?.toString() ?? '';
@@ -129,7 +129,10 @@ class _EcoShoppingScreenState extends State<EcoShoppingScreen> {
                           const SizedBox(height: 12),
                           _buildSection('Benefits', benefits),
                           _buildSection('Limitations', limitations),
-                          _buildSection('Durability & Maintenance', maintenance),
+                          _buildSection(
+                            'Durability & Maintenance',
+                            maintenance,
+                          ),
                           _buildSection('End-of-Life', endOfLife),
                         ],
                       ),

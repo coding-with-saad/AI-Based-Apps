@@ -26,8 +26,7 @@ class _CommunityFeedScreenState extends State<CommunityFeedScreen> {
       'id': 'post_1',
       'username': 'eco_hero',
       'title': 'Plastic Bottle Self-Watering Planter',
-      'description':
-          'Upcycled 2L soda bottles into self-watering planters for basil and mint!',
+      'description': 'Upcycled 2L soda bottles into self-watering planters for basil and mint!',
       'category': 'Plastic',
       'created_at': '2 hours ago',
     },
@@ -35,8 +34,7 @@ class _CommunityFeedScreenState extends State<CommunityFeedScreen> {
       'id': 'post_2',
       'username': 'green_maker',
       'title': 'Cardboard Desktop Organizer',
-      'description':
-          'Repurposed old delivery boxes into a compartmentalized desk organizer.',
+      'description': 'Repurposed old delivery boxes into a compartmentalized desk organizer.',
       'category': 'Cardboard',
       'created_at': '1 day ago',
     },
@@ -60,8 +58,9 @@ class _CommunityFeedScreenState extends State<CommunityFeedScreen> {
 
       List<Map<String, dynamic>> loadedData = [];
       if (data is List) {
-        loadedData =
-            data.map((item) => Map<String, dynamic>.from(item)).toList();
+        loadedData = data
+            .map((item) => Map<String, dynamic>.from(item))
+            .toList();
       }
 
       setState(() {
@@ -138,7 +137,9 @@ class _CommunityFeedScreenState extends State<CommunityFeedScreen> {
                         itemBuilder: (context, index) {
                           final post = _posts[index];
                           final postId =
-                              post['_id']?.toString() ?? post['id']?.toString() ?? '';
+                              post['_id']?.toString() ??
+                              post['id']?.toString() ??
+                              '';
                           final username =
                               post['username']?.toString() ?? 'eco_warrior';
                           final title =

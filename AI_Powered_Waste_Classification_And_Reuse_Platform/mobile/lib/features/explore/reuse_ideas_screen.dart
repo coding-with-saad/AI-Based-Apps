@@ -23,8 +23,7 @@ class _ReuseIdeasScreenState extends State<ReuseIdeasScreen> {
       'id': 'idea_plastic_1',
       'category': 'Plastic',
       'title': 'Self-Watering Bottle Planter',
-      'explanation':
-          'Transform empty plastic beverage bottles into self-watering planters.',
+      'explanation': 'Transform empty plastic beverage bottles into self-watering planters.',
       'difficulty': 'Easy',
       'time_band': '20-30 mins',
       'cost_band': 'Free',
@@ -65,12 +64,12 @@ class _ReuseIdeasScreenState extends State<ReuseIdeasScreen> {
     final filteredIdeas = _selectedCategory == null
         ? _mockIdeas
         : _mockIdeas
-            .where(
-              (i) =>
-                  i['category'].toString().toLowerCase() ==
-                  _selectedCategory!.toLowerCase(),
-            )
-            .toList();
+              .where(
+                (i) =>
+                    i['category'].toString().toLowerCase() ==
+                    _selectedCategory!.toLowerCase(),
+              )
+              .toList();
 
     return Scaffold(
       appBar: const AppAppBar(title: 'Curated Reuse Ideas'),

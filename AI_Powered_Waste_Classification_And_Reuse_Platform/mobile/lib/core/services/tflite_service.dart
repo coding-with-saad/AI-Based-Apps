@@ -8,10 +8,7 @@ class PredictionCandidate {
   final String label;
   final double confidence;
 
-  PredictionCandidate({
-    required this.label,
-    required this.confidence,
-  });
+  PredictionCandidate({required this.label, required this.confidence});
 }
 
 class PredictionResult {
@@ -154,8 +151,9 @@ class TfliteService {
       ..sort((a, b) => scores[b].compareTo(scores[a]));
 
     final int top1Index = sortedIndices[0];
-    final int top2Index =
-        sortedIndices.length > 1 ? sortedIndices[1] : sortedIndices[0];
+    final int top2Index = sortedIndices.length > 1
+        ? sortedIndices[1]
+        : sortedIndices[0];
 
     final double maxConfidence = scores[top1Index];
     final String predictedLabel = _labels[top1Index];

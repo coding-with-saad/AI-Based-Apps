@@ -38,7 +38,9 @@ class _ScanHistoryViewState extends State<ScanHistoryView> {
 
       List<Map<String, dynamic>> loadedScans = [];
       if (data is List) {
-        loadedScans = data.map((item) => Map<String, dynamic>.from(item)).toList();
+        loadedScans = data
+            .map((item) => Map<String, dynamic>.from(item))
+            .toList();
       }
 
       setState(() {
@@ -58,7 +60,9 @@ class _ScanHistoryViewState extends State<ScanHistoryView> {
       context: context,
       builder: (dialogContext) => AlertDialog(
         title: const Text('Delete Scan Entry'),
-        content: Text('Are you sure you want to delete this $categoryName scan entry?'),
+        content: Text(
+          'Are you sure you want to delete this $categoryName scan entry?',
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, false),
@@ -102,8 +106,10 @@ class _ScanHistoryViewState extends State<ScanHistoryView> {
     if (isoString == null || isoString.isEmpty) return 'Recent Scan';
     try {
       final dt = DateTime.parse(isoString).toLocal();
-      final dateStr = '${dt.year}-${dt.month.toString().padLeft(2, '0')}-${dt.day.toString().padLeft(2, '0')}';
-      final timeStr = '${dt.hour.toString().padLeft(2, '0')}:${dt.minute.toString().padLeft(2, '0')}';
+      final dateStr =
+          '${dt.year}-${dt.month.toString().padLeft(2, '0')}-${dt.day.toString().padLeft(2, '0')}';
+      final timeStr =
+          '${dt.hour.toString().padLeft(2, '0')}:${dt.minute.toString().padLeft(2, '0')}';
       return '$dateStr at $timeStr';
     } catch (_) {
       return isoString;
@@ -125,7 +131,11 @@ class _ScanHistoryViewState extends State<ScanHistoryView> {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const Icon(Icons.error_outline, size: 48, color: AppColors.errorRed),
+              const Icon(
+                Icons.error_outline,
+                size: 48,
+                color: AppColors.errorRed,
+              ),
               const SizedBox(height: 12),
               Text(
                 _errorMessage!,
@@ -133,10 +143,7 @@ class _ScanHistoryViewState extends State<ScanHistoryView> {
                 style: const TextStyle(color: AppColors.textSecondary),
               ),
               const SizedBox(height: 16),
-              AppButton(
-                text: 'Retry Loading',
-                onPressed: _fetchScanHistory,
-              ),
+              AppButton(text: 'Retry Loading', onPressed: _fetchScanHistory),
             ],
           ),
         ),
@@ -150,7 +157,11 @@ class _ScanHistoryViewState extends State<ScanHistoryView> {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const Icon(Icons.qr_code_scanner_rounded, size: 56, color: AppColors.forestGreen),
+              const Icon(
+                Icons.qr_code_scanner_rounded,
+                size: 56,
+                color: AppColors.forestGreen,
+              ),
               const SizedBox(height: 16),
               const Text(
                 'No Waste Scans Recorded Yet',
@@ -183,13 +194,17 @@ class _ScanHistoryViewState extends State<ScanHistoryView> {
         itemBuilder: (context, index) {
           final scan = _scans[index];
           final scanId = scan['_id']?.toString() ?? '';
-          final categoryName = scan['selected_category']?.toString() ??
+          final categoryName =
+              scan['selected_category']?.toString() ??
               scan['category']?.toString() ??
               'Waste Category';
           final originalPrediction = scan['original_prediction']?.toString();
           final wasCorrected = scan['was_manually_corrected'] == true;
-          final double confidence = ((scan['confidence'] ?? 0.0) as num).toDouble();
-          final formattedTime = _formatTimestamp(scan['scanned_at']?.toString());
+          final double confidence = ((scan['confidence'] ?? 0.0) as num)
+              .toDouble();
+          final formattedTime = _formatTimestamp(
+            scan['scanned_at']?.toString(),
+          );
 
           return Padding(
             padding: const EdgeInsets.only(bottom: 12.0),
@@ -218,9 +233,13 @@ class _ScanHistoryViewState extends State<ScanHistoryView> {
                         ],
                       ),
                       IconButton(
-                        icon: const Icon(Icons.delete_outline, color: AppColors.errorRed),
+                        icon: const Icon(
+                          Icons.delete_outline,
+                          color: AppColors.errorRed,
+                        ),
                         tooltip: 'Delete scan entry',
-                        onPressed: () => _confirmAndDeleteScan(scanId, categoryName),
+                        onPressed: () =>
+                            _confirmAndDeleteScan(scanId, categoryName),
                       ),
                     ],
                   ),
@@ -228,7 +247,10 @@ class _ScanHistoryViewState extends State<ScanHistoryView> {
                   Row(
                     children: [
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 2,
+                        ),
                         decoration: BoxDecoration(
                           color: AppColors.lightMint,
                           borderRadius: BorderRadius.circular(8),
@@ -257,7 +279,10 @@ class _ScanHistoryViewState extends State<ScanHistoryView> {
                   if (wasCorrected && originalPrediction != null) ...[
                     const SizedBox(height: 10),
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 6,
+                      ),
                       decoration: BoxDecoration(
                         color: Colors.blue.withOpacity(0.08),
                         borderRadius: BorderRadius.circular(8),
@@ -265,7 +290,11 @@ class _ScanHistoryViewState extends State<ScanHistoryView> {
                       ),
                       child: Row(
                         children: [
-                          const Icon(Icons.touch_app_rounded, size: 14, color: Colors.blue),
+                          const Icon(
+                            Icons.touch_app_rounded,
+                            size: 14,
+                            color: Colors.blue,
+                          ),
                           const SizedBox(width: 6),
                           Expanded(
                             child: Text(

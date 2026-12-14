@@ -59,9 +59,12 @@ class _HomeScreenState extends State<HomeScreen> {
     final totalScans = _progressData?['total_scans'] ?? 0;
     final completedProjects = _progressData?['completed_projects'] ?? 0;
     final inProgressProjects = _progressData?['in_progress_projects'] ?? 0;
-    final ecoPoints = _progressData?['eco_points'] ?? (user?['eco_points'] ?? 0);
+    final ecoPoints =
+        _progressData?['eco_points'] ?? (user?['eco_points'] ?? 0);
     final wasteDivertedKg = _progressData?['waste_diverted_kg'] ?? 0.0;
-    final unlockedBadges = List<String>.from(_progressData?['unlocked_badges'] ?? []);
+    final unlockedBadges = List<String>.from(
+      _progressData?['unlocked_badges'] ?? [],
+    );
 
     return Scaffold(
       appBar: const AppAppBar(title: 'GreenGuardian AI', showBackButton: false),
@@ -111,7 +114,10 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                       ),
                       IconButton(
-                        icon: const Icon(Icons.refresh, color: AppColors.forestGreen),
+                        icon: const Icon(
+                          Icons.refresh,
+                          color: AppColors.forestGreen,
+                        ),
                         tooltip: 'Refresh metrics',
                         onPressed: _fetchEcoProgress,
                       ),
@@ -125,7 +131,9 @@ class _HomeScreenState extends State<HomeScreen> {
                   const AppCard(
                     child: Padding(
                       padding: EdgeInsets.symmetric(vertical: 20.0),
-                      child: AppLoadingIndicator(message: 'Syncing real eco progress metrics...'),
+                      child: AppLoadingIndicator(
+                        message: 'Syncing real eco progress metrics...',
+                      ),
                     ),
                   ),
                   const SizedBox(height: 16),
@@ -137,12 +145,18 @@ class _HomeScreenState extends State<HomeScreen> {
                     backgroundColor: const Color(0xFFFFEBEE),
                     child: Row(
                       children: [
-                        const Icon(Icons.error_outline, color: AppColors.errorRed),
+                        const Icon(
+                          Icons.error_outline,
+                          color: AppColors.errorRed,
+                        ),
                         const SizedBox(width: 12),
                         Expanded(
                           child: Text(
                             'Network sync error: $_errorMessage',
-                            style: const TextStyle(color: AppColors.errorRed, fontSize: 12),
+                            style: const TextStyle(
+                              color: AppColors.errorRed,
+                              fontSize: 12,
+                            ),
                           ),
                         ),
                         TextButton(
@@ -216,7 +230,10 @@ class _HomeScreenState extends State<HomeScreen> {
                       children: [
                         const Row(
                           children: [
-                            Icon(Icons.workspace_premium_rounded, color: AppColors.forestGreen),
+                            Icon(
+                              Icons.workspace_premium_rounded,
+                              color: AppColors.forestGreen,
+                            ),
                             SizedBox(width: 8),
                             Text(
                               'Achievements & Badges',
@@ -238,11 +255,15 @@ class _HomeScreenState extends State<HomeScreen> {
                             ),
                             _buildBadgeChip(
                               name: 'Waste Inspector',
-                              isUnlocked: unlockedBadges.contains('Waste Inspector'),
+                              isUnlocked: unlockedBadges.contains(
+                                'Waste Inspector',
+                              ),
                             ),
                             _buildBadgeChip(
                               name: 'Upcycling Starter',
-                              isUnlocked: unlockedBadges.contains('Upcycling Starter'),
+                              isUnlocked: unlockedBadges.contains(
+                                'Upcycling Starter',
+                              ),
                             ),
                             _buildBadgeChip(
                               name: 'Eco Master',
@@ -378,10 +399,7 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Widget _buildBadgeChip({
-    required String name,
-    required bool isUnlocked,
-  }) {
+  Widget _buildBadgeChip({required String name, required bool isUnlocked}) {
     return Chip(
       avatar: Icon(
         isUnlocked ? Icons.check_circle_rounded : Icons.lock_outline_rounded,
