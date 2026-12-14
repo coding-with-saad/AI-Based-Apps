@@ -198,7 +198,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             const SizedBox(width: 12),
                             _buildStatTile(
                               icon: Icons.scale_rounded,
-                              label: 'Diverted Waste',
+                              label: 'Est. Waste Diverted',
                               value: '${wasteDivertedKg} kg',
                               color: Colors.purple,
                             ),

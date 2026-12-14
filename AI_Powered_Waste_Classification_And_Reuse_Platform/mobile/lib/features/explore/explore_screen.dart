@@ -3,6 +3,10 @@ import 'package:flutter/material.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/widgets/app_app_bar.dart';
 import '../../core/widgets/app_card.dart';
+import '../community/community_feed_screen.dart';
+import 'eco_shopping_screen.dart';
+import 'reuse_ideas_screen.dart';
+import 'safety_checker_screen.dart';
 
 class ExploreScreen extends StatelessWidget {
   const ExploreScreen({super.key});
@@ -40,24 +44,56 @@ class ExploreScreen extends StatelessWidget {
                   'Reuse Ideas',
                   Icons.lightbulb,
                   AppColors.emeraldGreen,
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => const ReuseIdeasScreen(),
+                      ),
+                    );
+                  },
                 ),
                 _buildExploreCard(
                   context,
                   'Safety Checker',
                   Icons.security,
                   AppColors.warningAmber,
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => const SafetyCheckerScreen(),
+                      ),
+                    );
+                  },
                 ),
                 _buildExploreCard(
                   context,
                   'Eco Shopping',
                   Icons.shopping_bag,
                   AppColors.infoBlue,
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => const EcoShoppingScreen(),
+                      ),
+                    );
+                  },
                 ),
                 _buildExploreCard(
                   context,
                   'Community Feed',
                   Icons.people,
                   AppColors.successGreen,
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => const CommunityFeedScreen(),
+                      ),
+                    );
+                  },
                 ),
               ],
             ),
@@ -71,10 +107,11 @@ class ExploreScreen extends StatelessWidget {
     BuildContext context,
     String title,
     IconData icon,
-    Color color,
-  ) {
+    Color color, {
+    required VoidCallback onTap,
+  }) {
     return AppCard(
-      onTap: () {},
+      onTap: onTap,
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
