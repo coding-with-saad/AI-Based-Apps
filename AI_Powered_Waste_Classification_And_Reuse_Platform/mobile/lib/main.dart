@@ -6,7 +6,8 @@ import 'core/theme/app_theme.dart';
 import 'core/widgets/app_app_bar.dart';
 import 'core/widgets/app_button.dart';
 import 'core/widgets/app_card.dart';
-
+import 'features/auth/login_screen.dart';
+import 'features/shell/main_shell.dart';
 import 'providers/auth_provider.dart';
 import 'providers/theme_provider.dart';
 
@@ -50,8 +51,16 @@ class _SplashLandingScreenState extends State<SplashLandingScreen> {
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      context.read<AuthProvider>().tryAutoLogin();
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      final authProvider = context.read<AuthProvider>();
+      await authProvider.tryAutoLogin();
+      if (!mounted) return;
+      if (authProvider.isAuthenticated) {
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(builder: (_) => const MainShell()),
+        );
+      }
     });
   }
 
@@ -95,34 +104,6 @@ class _SplashLandingScreenState extends State<SplashLandingScreen> {
                     color: AppColors.forestGreen,
                   ),
                 )
-              else if (authProvider.isAuthenticated)
-                AppCard(
-                  child: Column(
-                    children: [
-                      const Icon(
-                        Icons.check_circle_rounded,
-                        color: AppColors.successGreen,
-                        size: 40,
-                      ),
-                      const SizedBox(height: 12),
-                      Text(
-                        'Welcome Back, ${authProvider.currentUser?['username'] ?? 'User'}!',
-                        style: Theme.of(context).textTheme.titleLarge,
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        authProvider.currentUser?['email'] ?? '',
-                        style: Theme.of(context).textTheme.bodyMedium,
-                      ),
-                      const SizedBox(height: 20),
-                      AppButton(
-                        text: 'Log Out',
-                        variant: AppButtonVariant.outlined,
-                        onPressed: () => authProvider.logout(),
-                      ),
-                    ],
-                  ),
-                )
               else
                 AppCard(
                   child: Column(
@@ -141,7 +122,17 @@ class _SplashLandingScreenState extends State<SplashLandingScreen> {
                         style: TextStyle(color: AppColors.textSecondary),
                       ),
                       const SizedBox(height: 20),
-                      AppButton(text: 'Get Started', onPressed: () {}),
+                      AppButton(
+                        text: 'Get Started / Login',
+                        onPressed: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => const LoginScreen(),
+                            ),
+                          );
+                        },
+                      ),
                     ],
                   ),
                 ),
