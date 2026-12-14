@@ -18,13 +18,13 @@ subprojects {
 
 subprojects {
     plugins.withId("com.android.library") {
-        configure<com.android.build.gradle.LibraryExtension> {
-            compileSdk = 36
+        extensions.configure<com.android.build.gradle.LibraryExtension> {
+            compileSdkVersion(36)
         }
     }
     plugins.withId("com.android.application") {
-        configure<com.android.build.gradle.AppExtension> {
-            compileSdk = 36
+        extensions.configure<com.android.build.gradle.AppExtension> {
+            compileSdkVersion(36)
         }
     }
 
