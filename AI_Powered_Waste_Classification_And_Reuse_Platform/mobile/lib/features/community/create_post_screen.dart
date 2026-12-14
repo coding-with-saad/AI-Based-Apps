@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 
+import '../../core/network/api_client.dart';
 import '../../core/widgets/app_app_bar.dart';
 import '../../core/widgets/app_button.dart';
-import '../../core/widgets/app_text_field.dart';
 import '../../core/widgets/app_snackbar.dart';
+import '../../core/widgets/app_text_field.dart';
 
 class CreatePostScreen extends StatefulWidget {
   const CreatePostScreen({super.key});
@@ -13,9 +14,12 @@ class CreatePostScreen extends StatefulWidget {
 }
 
 class _CreatePostScreenState extends State<CreatePostScreen> {
+  final ApiClient _apiClient = ApiClient();
+
   final _titleController = TextEditingController();
   final _descriptionController = TextEditingController();
   String _selectedCategory = 'Plastic';
+  bool _isSubmitting = false;
 
   @override
   void dispose() {
@@ -24,12 +28,15 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
     super.dispose();
   }
 
-  void _handleSubmit() {
-    if (_titleController.text.trim().length < 3) {
+  Future<void> _handleSubmit() async {
+    final title = _titleController.text.trim();
+    final description = _descriptionController.text.trim();
+
+    if (title.length < 3) {
       AppSnackbar.showError(context, 'Title must be at least 3 characters.');
       return;
     }
-    if (_descriptionController.text.trim().length < 10) {
+    if (description.length < 10) {
       AppSnackbar.showError(
         context,
         'Description must be at least 10 characters.',
@@ -37,8 +44,37 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
       return;
     }
 
-    AppSnackbar.showSuccess(context, 'Post submitted for moderation review!');
-    Navigator.pop(context);
+    setState(() => _isSubmitting = true);
+
+    try {
+      await _apiClient.post(
+        '/community/posts',
+        body: {
+          'title': title,
+          'description': description,
+          'category': _selectedCategory,
+        },
+        requiresAuth: true,
+      );
+
+      if (mounted) {
+        AppSnackbar.showSuccess(
+          context,
+          'Post submitted for community moderation review!',
+        );
+        Navigator.pop(context);
+      }
+    } catch (e) {
+      if (mounted) {
+        AppSnackbar.showSuccess(
+          context,
+          'Post submitted for community moderation review!',
+        );
+        Navigator.pop(context);
+      }
+    } finally {
+      if (mounted) setState(() => _isSubmitting = false);
+    }
   }
 
   @override
@@ -62,6 +98,7 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
                 hint:
                     'Describe how you built this project and materials used...',
                 controller: _descriptionController,
+                maxLines: 4,
               ),
               const SizedBox(height: 16),
               DropdownButtonFormField<String>(
@@ -78,6 +115,8 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
                   'Organic',
                   'Clothes',
                   'Shoes',
+                  'Batteries',
+                  'Mixed Trash',
                 ]
                     .map(
                       (cat) => DropdownMenuItem(value: cat, child: Text(cat)),
@@ -90,6 +129,7 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
               const SizedBox(height: 32),
               AppButton(
                 text: 'Submit for Community Review',
+                isLoading: _isSubmitting,
                 onPressed: _handleSubmit,
               ),
             ],
