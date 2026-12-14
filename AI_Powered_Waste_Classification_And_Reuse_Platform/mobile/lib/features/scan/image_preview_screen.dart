@@ -96,7 +96,9 @@ class _ImagePreviewScreenState extends State<ImagePreviewScreen> {
     Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (_) => ReuseIdeasScreen(initialCategory: selectedCategory),
+        builder: (_) => ReuseIdeasScreen(
+          initialCategory: selectedCategory,
+        ),
       ),
     );
   }
@@ -117,7 +119,10 @@ class _ImagePreviewScreenState extends State<ImagePreviewScreen> {
                 child: SizedBox(
                   height: 280,
                   width: double.infinity,
-                  child: Image.file(File(widget.imagePath), fit: BoxFit.cover),
+                  child: Image.file(
+                    File(widget.imagePath),
+                    fit: BoxFit.cover,
+                  ),
                 ),
               ),
               const SizedBox(height: 20),
@@ -153,10 +158,7 @@ class _ImagePreviewScreenState extends State<ImagePreviewScreen> {
                   backgroundColor: const Color(0xFFFFEBEE),
                   child: Row(
                     children: [
-                      const Icon(
-                        Icons.error_outline,
-                        color: AppColors.errorRed,
-                      ),
+                      const Icon(Icons.error_outline, color: AppColors.errorRed),
                       const SizedBox(width: 12),
                       Expanded(
                         child: Text(
@@ -293,8 +295,8 @@ class _ImagePreviewScreenState extends State<ImagePreviewScreen> {
                             (idx) {
                               final candidate = _result!.top2Candidates[idx];
                               final isSelected = _selectedCandidateIndex == idx;
-                              final confPercent = (candidate.confidence * 100)
-                                  .toStringAsFixed(1);
+                              final confPercent =
+                                  (candidate.confidence * 100).toStringAsFixed(1);
 
                               return AppChip(
                                 label: '${candidate.label} ($confPercent%)',
@@ -321,7 +323,9 @@ class _ImagePreviewScreenState extends State<ImagePreviewScreen> {
                       decoration: BoxDecoration(
                         color: Colors.blue.withOpacity(0.08),
                         borderRadius: BorderRadius.circular(12),
-                        border: Border.all(color: Colors.blue.withOpacity(0.3)),
+                        border: Border.all(
+                          color: Colors.blue.withOpacity(0.3),
+                        ),
                       ),
                       child: Row(
                         children: [
@@ -333,7 +337,7 @@ class _ImagePreviewScreenState extends State<ImagePreviewScreen> {
                           const SizedBox(width: 8),
                           Expanded(
                             child: Text(
-                              'User selected: ${_selectedLabel} (Original AI Top-1 Prediction: ${_result!.top2Candidates[0].label})',
+                              'User selected: $_selectedLabel (Original AI Top-1 Prediction: ${_result!.top2Candidates[0].label})',
                               style: const TextStyle(
                                 fontSize: 12,
                                 fontWeight: FontWeight.w600,

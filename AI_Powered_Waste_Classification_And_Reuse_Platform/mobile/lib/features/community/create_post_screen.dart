@@ -98,7 +98,6 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
                 hint:
                     'Describe how you built this project and materials used...',
                 controller: _descriptionController,
-                maxLines: 4,
               ),
               const SizedBox(height: 16),
               DropdownButtonFormField<String>(
