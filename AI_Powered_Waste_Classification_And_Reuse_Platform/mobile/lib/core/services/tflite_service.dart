@@ -4,17 +4,29 @@ import 'package:flutter/services.dart';
 import 'package:image/image.dart' as img;
 import 'package:tflite_flutter/tflite_flutter.dart';
 
+class PredictionCandidate {
+  final String label;
+  final double confidence;
+
+  PredictionCandidate({
+    required this.label,
+    required this.confidence,
+  });
+}
+
 class PredictionResult {
   final String label;
   final double confidence;
   final String modelVersion;
   final bool isUncertain;
+  final List<PredictionCandidate> top2Candidates;
 
   PredictionResult({
     required this.label,
     required this.confidence,
     required this.modelVersion,
     required this.isUncertain,
+    required this.top2Candidates,
   });
 }
 
@@ -137,30 +149,35 @@ class TfliteService {
     // Read the actual 10 output class scores from CNN model output layer
     final List<double> scores = outputTensor[0];
 
-    double maxConfidence = -1.0;
-    int maxIndex = -1;
+    // Sort indices descending by model score
+    final List<int> sortedIndices = List.generate(scores.length, (i) => i)
+      ..sort((a, b) => scores[b].compareTo(scores[a]));
 
-    for (int i = 0; i < scores.length; i++) {
-      if (scores[i] > maxConfidence) {
-        maxConfidence = scores[i];
-        maxIndex = i;
-      }
-    }
+    final int top1Index = sortedIndices[0];
+    final int top2Index =
+        sortedIndices.length > 1 ? sortedIndices[1] : sortedIndices[0];
 
-    if (maxIndex < 0 || maxIndex >= _labels.length) {
-      throw Exception(
-        'Failed to resolve predicted class index from model output.',
-      );
-    }
+    final double maxConfidence = scores[top1Index];
+    final String predictedLabel = _labels[top1Index];
+    final bool isUncertain = maxConfidence < uncertainThreshold;
 
-    final predictedLabel = _labels[maxIndex];
-    final isUncertain = maxConfidence < uncertainThreshold;
+    final List<PredictionCandidate> top2Candidates = [
+      PredictionCandidate(
+        label: _labels[top1Index],
+        confidence: scores[top1Index],
+      ),
+      PredictionCandidate(
+        label: _labels[top2Index],
+        confidence: scores[top2Index],
+      ),
+    ];
 
     return PredictionResult(
       label: predictedLabel,
       confidence: maxConfidence,
       modelVersion: modelVersion,
       isUncertain: isUncertain,
+      top2Candidates: top2Candidates,
     );
   }
 
