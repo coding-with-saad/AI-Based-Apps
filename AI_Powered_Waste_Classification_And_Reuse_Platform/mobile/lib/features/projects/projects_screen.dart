@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../scan/scan_history_view.dart';
+import 'project_list_view.dart';
 
 class ProjectsScreen extends StatelessWidget {
   const ProjectsScreen({super.key});
@@ -29,8 +30,8 @@ class ProjectsScreen extends StatelessWidget {
         body: const TabBarView(
           children: [
             ScanHistoryView(),
-            Center(child: Text('No active upcycling projects yet. Scan waste to begin!')),
-            Center(child: Text('No completed upcycling projects yet.')),
+            ProjectListView(targetStatus: 'in_progress'),
+            ProjectListView(targetStatus: 'completed'),
           ],
         ),
       ),
