@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 
+import '../../core/network/api_client.dart';
 import '../../core/services/tflite_service.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/widgets/app_app_bar.dart';
@@ -63,6 +64,45 @@ class _ImagePreviewScreenState extends State<ImagePreviewScreen> {
     return conf >= 0.45 && conf <= 0.65 && _result!.top2Candidates.length >= 2;
   }
 
+  Future<void> _proceedToReuseIdeas() async {
+    if (_result == null) return;
+
+    final originalPrediction = _result!.top2Candidates.isNotEmpty
+        ? _result!.top2Candidates[0].label
+        : _result!.label;
+    final selectedCategory = _selectedLabel ?? _result!.label;
+    final wasManuallyCorrected = _selectedCandidateIndex == 1;
+
+    // Asynchronously submit scan record to backend API
+    try {
+      final apiClient = ApiClient();
+      await apiClient.post(
+        '/scans',
+        body: {
+          'category': selectedCategory,
+          'confidence': _result!.confidence,
+          'original_prediction': originalPrediction,
+          'selected_category': selectedCategory,
+          'was_manually_corrected': wasManuallyCorrected,
+        },
+        requiresAuth: true,
+      );
+    } catch (_) {
+      // Offline fallback: continue navigation smoothly
+    }
+
+    if (!mounted) return;
+
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => ReuseIdeasScreen(
+          initialCategory: selectedCategory,
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -94,7 +134,9 @@ class _ImagePreviewScreenState extends State<ImagePreviewScreen> {
                     padding: EdgeInsets.symmetric(vertical: 24.0),
                     child: Column(
                       children: [
-                        AppLoadingIndicator(message: 'Analyzing waste with CNN model...'),
+                        AppLoadingIndicator(
+                          message: 'Analyzing waste with CNN model...',
+                        ),
                         SizedBox(height: 8),
                         Text(
                           'Preprocessing 224x224 RGB image tensor',
@@ -312,18 +354,10 @@ class _ImagePreviewScreenState extends State<ImagePreviewScreen> {
 
                 // Navigation to Upcycling Ideas
                 AppButton(
-                  text: 'Explore Upcycling Ideas for ${_selectedLabel ?? _result!.label}',
+                  text:
+                      'Explore Upcycling Ideas for ${_selectedLabel ?? _result!.label}',
                   icon: Icons.lightbulb_outline_rounded,
-                  onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (_) => ReuseIdeasScreen(
-                          initialCategory: _selectedLabel ?? _result!.label,
-                        ),
-                      ),
-                    );
-                  },
+                  onPressed: _proceedToReuseIdeas,
                 ),
                 const SizedBox(height: 12),
               ],
