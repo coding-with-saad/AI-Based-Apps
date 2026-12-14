@@ -79,13 +79,14 @@ class _ProjectListViewState extends State<ProjectListView> {
     String currentTitle,
     String newStatus,
   ) async {
+    final messenger = ScaffoldMessenger.of(context);
     try {
       await _apiClient.put('/projects/$projectId', body: {'status': newStatus});
       if (!mounted) return;
       final statusText = newStatus == 'completed'
           ? 'Completed'
           : 'Reopened as In Progress';
-      ScaffoldMessenger.of(context).showSnackBar(
+      messenger.showSnackBar(
         SnackBar(
           content: Text('Project "$currentTitle" marked as $statusText.'),
           backgroundColor: AppColors.forestGreen,
@@ -94,7 +95,7 @@ class _ProjectListViewState extends State<ProjectListView> {
       _fetchProjects();
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
+      messenger.showSnackBar(
         SnackBar(
           content: Text('Failed to update project: $e'),
           backgroundColor: AppColors.errorRed,
@@ -124,6 +125,7 @@ class _ProjectListViewState extends State<ProjectListView> {
         : _categories[0];
 
     final formKey = GlobalKey<FormState>();
+    final messenger = ScaffoldMessenger.of(context);
 
     await showDialog(
       context: context,
@@ -257,7 +259,7 @@ class _ProjectListViewState extends State<ProjectListView> {
                   }
 
                   if (!mounted) return;
-                  ScaffoldMessenger.of(context).showSnackBar(
+                  messenger.showSnackBar(
                     SnackBar(
                       content: Text(
                         isEdit
@@ -271,7 +273,7 @@ class _ProjectListViewState extends State<ProjectListView> {
                   _fetchProjects();
                 } catch (e) {
                   if (!mounted) return;
-                  ScaffoldMessenger.of(context).showSnackBar(
+                  messenger.showSnackBar(
                     SnackBar(
                       content: Text('Failed to save project: $e'),
                       backgroundColor: AppColors.errorRed,
@@ -295,6 +297,7 @@ class _ProjectListViewState extends State<ProjectListView> {
     String projectId,
     String projectTitle,
   ) async {
+    final messenger = ScaffoldMessenger.of(context);
     final bool? confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
@@ -319,7 +322,7 @@ class _ProjectListViewState extends State<ProjectListView> {
     try {
       await _apiClient.delete('/projects/$projectId');
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
+      messenger.showSnackBar(
         SnackBar(
           content: Text('Project "$projectTitle" deleted.'),
           backgroundColor: AppColors.forestGreen,
@@ -328,7 +331,7 @@ class _ProjectListViewState extends State<ProjectListView> {
       _fetchProjects();
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
+      messenger.showSnackBar(
         SnackBar(
           content: Text('Failed to delete project: $e'),
           backgroundColor: AppColors.errorRed,
