@@ -59,10 +59,12 @@ class _HomeScreenState extends State<HomeScreen> {
     final totalScans = _progressData?['total_scans'] ?? 0;
     final completedProjects = _progressData?['completed_projects'] ?? 0;
     final inProgressProjects = _progressData?['in_progress_projects'] ?? 0;
-    final ecoPoints = _progressData?['eco_points'] ?? (user?['eco_points'] ?? 0);
+    final ecoPoints =
+        _progressData?['eco_points'] ?? (user?['eco_points'] ?? 0);
     final wasteDivertedKg = _progressData?['waste_diverted_kg'] ?? 0.0;
-    final unlockedBadges =
-        List<String>.from(_progressData?['unlocked_badges'] ?? []);
+    final unlockedBadges = List<String>.from(
+      _progressData?['unlocked_badges'] ?? [],
+    );
 
     return Scaffold(
       appBar: const AppAppBar(title: 'GreenGuardian AI', showBackButton: false),

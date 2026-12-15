@@ -108,7 +108,9 @@ class _ImagePreviewScreenState extends State<ImagePreviewScreen> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text('Offline mode: Scan details saved locally for navigation.'),
+            content: Text(
+              'Offline mode: Scan details saved locally for navigation.',
+            ),
             duration: Duration(seconds: 2),
           ),
         );
@@ -120,9 +122,7 @@ class _ImagePreviewScreenState extends State<ImagePreviewScreen> {
     Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (_) => ReuseIdeasScreen(
-          initialCategory: selectedCategory,
-        ),
+        builder: (_) => ReuseIdeasScreen(initialCategory: selectedCategory),
       ),
     );
   }
@@ -152,7 +152,11 @@ class _ImagePreviewScreenState extends State<ImagePreviewScreen> {
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            Icon(Icons.broken_image_rounded, size: 48, color: Colors.grey),
+                            Icon(
+                              Icons.broken_image_rounded,
+                              size: 48,
+                              color: Colors.grey,
+                            ),
                             SizedBox(height: 8),
                             Text('Unreadable image file'),
                           ],
@@ -195,7 +199,10 @@ class _ImagePreviewScreenState extends State<ImagePreviewScreen> {
                   backgroundColor: const Color(0xFFFFEBEE),
                   child: Row(
                     children: [
-                      const Icon(Icons.error_outline, color: AppColors.errorRed),
+                      const Icon(
+                        Icons.error_outline,
+                        color: AppColors.errorRed,
+                      ),
                       const SizedBox(width: 12),
                       Expanded(
                         child: Text(
@@ -353,7 +360,10 @@ class _ImagePreviewScreenState extends State<ImagePreviewScreen> {
                               .map(
                                 (cat) => DropdownMenuItem(
                                   value: cat,
-                                  child: Text(cat, style: const TextStyle(fontSize: 13)),
+                                  child: Text(
+                                    cat,
+                                    style: const TextStyle(fontSize: 13),
+                                  ),
                                 ),
                               )
                               .toList(),
@@ -413,8 +423,8 @@ class _ImagePreviewScreenState extends State<ImagePreviewScreen> {
                             (idx) {
                               final candidate = _result!.top2Candidates[idx];
                               final isSelected = _selectedCandidateIndex == idx;
-                              final confPercent =
-                                  (candidate.confidence * 100).toStringAsFixed(1);
+                              final confPercent = (candidate.confidence * 100)
+                                  .toStringAsFixed(1);
 
                               return AppChip(
                                 label: '${candidate.label} ($confPercent%)',
@@ -441,9 +451,7 @@ class _ImagePreviewScreenState extends State<ImagePreviewScreen> {
                       decoration: BoxDecoration(
                         color: Colors.blue.withOpacity(0.08),
                         borderRadius: BorderRadius.circular(12),
-                        border: Border.all(
-                          color: Colors.blue.withOpacity(0.3),
-                        ),
+                        border: Border.all(color: Colors.blue.withOpacity(0.3)),
                       ),
                       child: Row(
                         children: [
