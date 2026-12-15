@@ -5,6 +5,7 @@ import '../../core/widgets/app_app_bar.dart';
 import '../../core/widgets/app_card.dart';
 import '../community/community_feed_screen.dart';
 import 'eco_shopping_screen.dart';
+import 'explore_search_screen.dart';
 import 'reuse_ideas_screen.dart';
 import 'safety_checker_screen.dart';
 
@@ -49,6 +50,20 @@ class ExploreScreen extends StatelessWidget {
                       context,
                       MaterialPageRoute(
                         builder: (_) => const ReuseIdeasScreen(),
+                      ),
+                    );
+                  },
+                ),
+                _buildExploreCard(
+                  context,
+                  'AI Web Search',
+                  Icons.travel_explore_rounded,
+                  Colors.indigo,
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => const ExploreSearchScreen(),
                       ),
                     );
                   },
