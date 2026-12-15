@@ -5,6 +5,7 @@ import '../../core/widgets/app_app_bar.dart';
 import '../../core/widgets/app_button.dart';
 import '../../core/widgets/app_card.dart';
 import 'diy_guide_screen.dart';
+import 'youtube_search_screen.dart';
 
 class IdeaDetailsScreen extends StatelessWidget {
   final String ideaId;
@@ -77,7 +78,7 @@ class IdeaDetailsScreen extends StatelessWidget {
                 '• 1 Plastic Bottle\n• Cotton String\n• Potting Soil\n• Scissors',
               ),
               const SizedBox(height: 24),
-              if (!isHazardous)
+              if (!isHazardous) ...[
                 AppButton(
                   text: 'Start Step-by-Step DIY Guide',
                   icon: Icons.play_arrow_rounded,
@@ -88,6 +89,23 @@ class IdeaDetailsScreen extends StatelessWidget {
                     );
                   },
                 ),
+                const SizedBox(height: 12),
+              ],
+              AppButton(
+                text: 'Search YouTube DIY Video Tutorials',
+                icon: Icons.video_library_rounded,
+                variant: AppButtonVariant.outlined,
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => const YoutubeSearchScreen(
+                        initialQuery: 'bottle upcycling DIY tutorial',
+                      ),
+                    ),
+                  );
+                },
+              ),
             ],
           ),
         ),
