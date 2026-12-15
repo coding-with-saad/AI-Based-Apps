@@ -17,8 +17,14 @@ subprojects {
 }
 
 subprojects {
-    tasks.matching { it.name.contains("AarMetadata") }.configureEach {
-        enabled = false
+    afterEvaluate {
+        val extension = project.extensions.findByName("android")
+        if (extension != null) {
+            try {
+                val method = extension.javaClass.getMethod("compileSdkVersion", Int::class.java)
+                method.invoke(extension, 36)
+            } catch (_: Exception) {}
+        }
     }
 
     configurations.all {

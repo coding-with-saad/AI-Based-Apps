@@ -62,7 +62,8 @@ class _ImagePreviewScreenState extends State<ImagePreviewScreen> {
       if (!mounted) return;
       setState(() {
         _result = result;
-        _selectedLabel = result.label;
+        // If uncertain (< 60%), do not auto-select provisional prediction; require explicit user confirmation
+        _selectedLabel = result.isUncertain ? null : result.label;
         _selectedCandidateIndex = 0;
         _isAnalyzing = false;
       });
@@ -78,17 +79,21 @@ class _ImagePreviewScreenState extends State<ImagePreviewScreen> {
   bool get _hasTop2Candidates {
     if (_result == null) return false;
     final conf = _result!.confidence;
-    return conf >= 0.45 && conf <= 0.65 && _result!.top2Candidates.length >= 2;
+    return conf >= 0.45 &&
+        conf <= 0.65 &&
+        _result!.top2Candidates.length >= 2 &&
+        !_result!.isUncertain;
   }
 
   Future<void> _proceedToReuseIdeas() async {
-    if (_result == null) return;
+    if (_result == null || _selectedLabel == null) return;
 
     final originalPrediction = _result!.top2Candidates.isNotEmpty
         ? _result!.top2Candidates[0].label
         : _result!.label;
-    final selectedCategory = _selectedLabel ?? _result!.label;
-    final wasManuallyCorrected = _selectedCandidateIndex == 1;
+    final selectedCategory = _selectedLabel!;
+    final wasManuallyCorrected =
+        _result!.isUncertain || _selectedCandidateIndex == 1;
 
     // Asynchronously submit scan record to backend API
     try {
@@ -199,10 +204,7 @@ class _ImagePreviewScreenState extends State<ImagePreviewScreen> {
                   backgroundColor: const Color(0xFFFFEBEE),
                   child: Row(
                     children: [
-                      const Icon(
-                        Icons.error_outline,
-                        color: AppColors.errorRed,
-                      ),
+                      const Icon(Icons.error_outline, color: AppColors.errorRed),
                       const SizedBox(width: 12),
                       Expanded(
                         child: Text(
@@ -275,17 +277,22 @@ class _ImagePreviewScreenState extends State<ImagePreviewScreen> {
                       ),
                       const SizedBox(height: 12),
                       Text(
-                        _selectedLabel ?? _result!.label,
-                        style: const TextStyle(
-                          fontSize: 24,
+                        _selectedLabel ??
+                            (_result!.isUncertain
+                                ? 'Provisional / Needs Confirmation'
+                                : _result!.label),
+                        style: TextStyle(
+                          fontSize: 22,
                           fontWeight: FontWeight.bold,
-                          color: AppColors.textPrimary,
+                          color: _selectedLabel != null
+                              ? AppColors.textPrimary
+                              : Colors.orange.shade800,
                         ),
                       ),
                       const SizedBox(height: 4),
                       Text(
                         _result!.isUncertain
-                            ? 'Low Model Confidence (${(_result!.confidence * 100).toStringAsFixed(1)}%). Object may be unsupported or ambiguous.'
+                            ? 'Low Model Confidence (${(_result!.confidence * 100).toStringAsFixed(1)}%). Please explicitly select the correct waste category below.'
                             : 'AI detected waste category with strong model confidence.',
                         style: TextStyle(
                           fontSize: 13,
@@ -299,7 +306,7 @@ class _ImagePreviewScreenState extends State<ImagePreviewScreen> {
                 ),
                 const SizedBox(height: 16),
 
-                // Honest Unsupported / Out-of-Domain Object Warning Card (Active when isUncertain == true)
+                // Honest Unsupported / Low-Confidence Object Warning & Confirmation Card
                 if (_result!.isUncertain) ...[
                   AppCard(
                     backgroundColor: Colors.amber.shade50,
@@ -315,7 +322,7 @@ class _ImagePreviewScreenState extends State<ImagePreviewScreen> {
                             ),
                             const SizedBox(width: 8),
                             Text(
-                              'Uncertain / Unsupported Object Warning',
+                              'Low Confidence / Provisional Classification',
                               style: TextStyle(
                                 fontWeight: FontWeight.bold,
                                 fontSize: 14,
@@ -326,7 +333,7 @@ class _ImagePreviewScreenState extends State<ImagePreviewScreen> {
                         ),
                         const SizedBox(height: 8),
                         Text(
-                          'The AI evaluated low confidence for this image. If this is an unsupported item (such as an electronic peripheral, computer mouse, or furniture), predictions may be inaccurate.\n\nGreenGuardian AI is trained strictly on 10 waste categories: Batteries, Cardboard, Clothes, Glass, Metal, Mixed Trash, Organic, Paper, Plastic, Shoes.',
+                          'The AI evaluated low confidence (${(_result!.confidence * 100).toStringAsFixed(1)}%) for this image. This may be an unsupported item (such as an electronic peripheral, computer mouse, or furniture).\n\nPlease select the correct waste category below to proceed:',
                           style: TextStyle(
                             fontSize: 12,
                             height: 1.4,
@@ -335,7 +342,7 @@ class _ImagePreviewScreenState extends State<ImagePreviewScreen> {
                         ),
                         const SizedBox(height: 12),
                         const Text(
-                          'Select actual waste material category:',
+                          'Confirm Actual Waste Material Category:',
                           style: TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.bold,
@@ -344,10 +351,9 @@ class _ImagePreviewScreenState extends State<ImagePreviewScreen> {
                         ),
                         const SizedBox(height: 6),
                         DropdownButtonFormField<String>(
-                          value: _supportedCategories.contains(_selectedLabel)
-                              ? _selectedLabel
-                              : _supportedCategories[0],
+                          value: _selectedLabel,
                           decoration: InputDecoration(
+                            hintText: '-- Select waste category --',
                             contentPadding: const EdgeInsets.symmetric(
                               horizontal: 12,
                               vertical: 8,
@@ -360,10 +366,8 @@ class _ImagePreviewScreenState extends State<ImagePreviewScreen> {
                               .map(
                                 (cat) => DropdownMenuItem(
                                   value: cat,
-                                  child: Text(
-                                    cat,
-                                    style: const TextStyle(fontSize: 13),
-                                  ),
+                                  child: Text(cat,
+                                      style: const TextStyle(fontSize: 13)),
                                 ),
                               )
                               .toList(),
@@ -382,7 +386,7 @@ class _ImagePreviewScreenState extends State<ImagePreviewScreen> {
                 ],
 
                 // Top-2 Candidate Selection Card (Active when confidence 0.45 - 0.65)
-                if (_hasTop2Candidates && !_result!.isUncertain) ...[
+                if (_hasTop2Candidates) ...[
                   AppCard(
                     backgroundColor: AppColors.lightMint.withOpacity(0.5),
                     child: Column(
@@ -423,8 +427,8 @@ class _ImagePreviewScreenState extends State<ImagePreviewScreen> {
                             (idx) {
                               final candidate = _result!.top2Candidates[idx];
                               final isSelected = _selectedCandidateIndex == idx;
-                              final confPercent = (candidate.confidence * 100)
-                                  .toStringAsFixed(1);
+                              final confPercent =
+                                  (candidate.confidence * 100).toStringAsFixed(1);
 
                               return AppChip(
                                 label: '${candidate.label} ($confPercent%)',
@@ -451,7 +455,9 @@ class _ImagePreviewScreenState extends State<ImagePreviewScreen> {
                       decoration: BoxDecoration(
                         color: Colors.blue.withOpacity(0.08),
                         borderRadius: BorderRadius.circular(12),
-                        border: Border.all(color: Colors.blue.withOpacity(0.3)),
+                        border: Border.all(
+                          color: Colors.blue.withOpacity(0.3),
+                        ),
                       ),
                       child: Row(
                         children: [
@@ -480,10 +486,11 @@ class _ImagePreviewScreenState extends State<ImagePreviewScreen> {
 
                 // Navigation to Upcycling Ideas
                 AppButton(
-                  text:
-                      'Explore Upcycling Ideas for ${_selectedLabel ?? _result!.label}',
+                  text: _selectedLabel != null
+                      ? 'Explore Upcycling Ideas for $_selectedLabel'
+                      : 'Please Confirm Waste Category Above',
                   icon: Icons.lightbulb_outline_rounded,
-                  onPressed: _proceedToReuseIdeas,
+                  onPressed: _selectedLabel != null ? _proceedToReuseIdeas : null,
                 ),
                 const SizedBox(height: 12),
               ],
