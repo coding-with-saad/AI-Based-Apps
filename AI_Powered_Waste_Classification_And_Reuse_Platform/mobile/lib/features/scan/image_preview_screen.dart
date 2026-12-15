@@ -30,6 +30,19 @@ class _ImagePreviewScreenState extends State<ImagePreviewScreen> {
   int _selectedCandidateIndex = 0;
   String? _errorMessage;
 
+  final List<String> _supportedCategories = const [
+    'Batteries',
+    'Cardboard',
+    'Clothes',
+    'Glass',
+    'Metal',
+    'Mixed Trash',
+    'Organic',
+    'Paper',
+    'Plastic',
+    'Shoes',
+  ];
+
   @override
   void dispose() {
     _tfliteService.dispose();
@@ -37,6 +50,8 @@ class _ImagePreviewScreenState extends State<ImagePreviewScreen> {
   }
 
   Future<void> _analyzeImage() async {
+    if (_isAnalyzing) return;
+
     setState(() {
       _isAnalyzing = true;
       _errorMessage = null;
@@ -44,6 +59,7 @@ class _ImagePreviewScreenState extends State<ImagePreviewScreen> {
 
     try {
       final result = await _tfliteService.classifyImage(widget.imagePath);
+      if (!mounted) return;
       setState(() {
         _result = result;
         _selectedLabel = result.label;
@@ -51,6 +67,7 @@ class _ImagePreviewScreenState extends State<ImagePreviewScreen> {
         _isAnalyzing = false;
       });
     } catch (e) {
+      if (!mounted) return;
       setState(() {
         _errorMessage = e.toString().replaceAll('Exception: ', '');
         _isAnalyzing = false;
@@ -88,7 +105,14 @@ class _ImagePreviewScreenState extends State<ImagePreviewScreen> {
         requiresAuth: true,
       );
     } catch (_) {
-      // Offline fallback: continue navigation smoothly
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Offline mode: Scan details saved locally for navigation.'),
+            duration: Duration(seconds: 2),
+          ),
+        );
+      }
     }
 
     if (!mounted) return;
@@ -122,6 +146,19 @@ class _ImagePreviewScreenState extends State<ImagePreviewScreen> {
                   child: Image.file(
                     File(widget.imagePath),
                     fit: BoxFit.cover,
+                    errorBuilder: (context, error, stackTrace) => Container(
+                      color: Colors.grey.shade200,
+                      child: const Center(
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Icon(Icons.broken_image_rounded, size: 48, color: Colors.grey),
+                            SizedBox(height: 8),
+                            Text('Unreadable image file'),
+                          ],
+                        ),
+                      ),
+                    ),
                   ),
                 ),
               ),
@@ -189,7 +226,7 @@ class _ImagePreviewScreenState extends State<ImagePreviewScreen> {
                             children: [
                               Icon(
                                 _result!.isUncertain
-                                    ? Icons.help_outline_rounded
+                                    ? Icons.warning_amber_rounded
                                     : Icons.check_circle_rounded,
                                 color: _result!.isUncertain
                                     ? Colors.orange
@@ -241,11 +278,13 @@ class _ImagePreviewScreenState extends State<ImagePreviewScreen> {
                       const SizedBox(height: 4),
                       Text(
                         _result!.isUncertain
-                            ? 'Confidence is below 60%. Please verify category below.'
+                            ? 'Low Model Confidence (${(_result!.confidence * 100).toStringAsFixed(1)}%). Object may be unsupported or ambiguous.'
                             : 'AI detected waste category with strong model confidence.',
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 13,
-                          color: AppColors.textSecondary,
+                          color: _result!.isUncertain
+                              ? Colors.deepOrange
+                              : AppColors.textSecondary,
                         ),
                       ),
                     ],
@@ -253,8 +292,87 @@ class _ImagePreviewScreenState extends State<ImagePreviewScreen> {
                 ),
                 const SizedBox(height: 16),
 
-                // Top-2 Candidate Interactive Selection Card (Active when confidence 0.45 - 0.65)
-                if (_hasTop2Candidates) ...[
+                // Honest Unsupported / Out-of-Domain Object Warning Card (Active when isUncertain == true)
+                if (_result!.isUncertain) ...[
+                  AppCard(
+                    backgroundColor: Colors.amber.shade50,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            Icon(
+                              Icons.error_outline_rounded,
+                              size: 20,
+                              color: Colors.amber.shade900,
+                            ),
+                            const SizedBox(width: 8),
+                            Text(
+                              'Uncertain / Unsupported Object Warning',
+                              style: TextStyle(
+                                fontWeight: FontWeight.bold,
+                                fontSize: 14,
+                                color: Colors.amber.shade900,
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 8),
+                        Text(
+                          'The AI evaluated low confidence for this image. If this is an unsupported item (such as an electronic peripheral, computer mouse, or furniture), predictions may be inaccurate.\n\nGreenGuardian AI is trained strictly on 10 waste categories: Batteries, Cardboard, Clothes, Glass, Metal, Mixed Trash, Organic, Paper, Plastic, Shoes.',
+                          style: TextStyle(
+                            fontSize: 12,
+                            height: 1.4,
+                            color: Colors.amber.shade900,
+                          ),
+                        ),
+                        const SizedBox(height: 12),
+                        const Text(
+                          'Select actual waste material category:',
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.bold,
+                            color: AppColors.textPrimary,
+                          ),
+                        ),
+                        const SizedBox(height: 6),
+                        DropdownButtonFormField<String>(
+                          value: _supportedCategories.contains(_selectedLabel)
+                              ? _selectedLabel
+                              : _supportedCategories[0],
+                          decoration: InputDecoration(
+                            contentPadding: const EdgeInsets.symmetric(
+                              horizontal: 12,
+                              vertical: 8,
+                            ),
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                          ),
+                          items: _supportedCategories
+                              .map(
+                                (cat) => DropdownMenuItem(
+                                  value: cat,
+                                  child: Text(cat, style: const TextStyle(fontSize: 13)),
+                                ),
+                              )
+                              .toList(),
+                          onChanged: (val) {
+                            if (val != null) {
+                              setState(() {
+                                _selectedLabel = val;
+                              });
+                            }
+                          },
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                ],
+
+                // Top-2 Candidate Selection Card (Active when confidence 0.45 - 0.65)
+                if (_hasTop2Candidates && !_result!.isUncertain) ...[
                   AppCard(
                     backgroundColor: AppColors.lightMint.withOpacity(0.5),
                     child: Column(

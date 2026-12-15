@@ -20,13 +20,19 @@ def create_scan(current_user):
 
     category = data["category"]
     confidence = float(data["confidence"])
+    original_prediction = data.get("original_prediction", category)
+    selected_category = data.get("selected_category", category)
+    was_manually_corrected = bool(data.get("was_manually_corrected", False))
     image_url = data.get("image_url", "/uploads/scans/default_scan.jpg")
     scanned_at = datetime.datetime.now(datetime.timezone.utc).isoformat()
 
     scan_doc = {
         "user_id": current_user["id"],
-        "category": category,
+        "category": selected_category,
         "confidence": confidence,
+        "original_prediction": original_prediction,
+        "selected_category": selected_category,
+        "was_manually_corrected": was_manually_corrected,
         "image_url": image_url,
         "scanned_at": scanned_at
     }
@@ -43,8 +49,11 @@ def create_scan(current_user):
     return success_response(
         data={
             "scan_id": scan_id,
-            "category": category,
+            "category": selected_category,
             "confidence": confidence,
+            "original_prediction": original_prediction,
+            "selected_category": selected_category,
+            "was_manually_corrected": was_manually_corrected,
             "image_url": image_url,
             "scanned_at": scanned_at
         },

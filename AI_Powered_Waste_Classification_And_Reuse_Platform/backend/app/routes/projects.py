@@ -103,11 +103,15 @@ def update_project(current_user, project_id):
     if project.get("user_id") != current_user["id"]:
         return error_response(code="FORBIDDEN", message="You do not have permission to modify this project", status_code=403)
 
+    new_title = data.get("title", project.get("title"))
+    new_category = data.get("category", project.get("category"))
     new_status = data.get("status", project.get("status"))
     new_notes = data.get("notes", project.get("notes"))
     updated_at = datetime.datetime.now(datetime.timezone.utc).isoformat()
 
     updates = {
+        "title": new_title,
+        "category": new_category,
         "status": new_status,
         "notes": new_notes,
         "updated_at": updated_at

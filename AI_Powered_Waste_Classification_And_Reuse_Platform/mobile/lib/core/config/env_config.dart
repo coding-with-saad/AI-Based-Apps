@@ -7,6 +7,7 @@ enum Environment { dev, staging, prod }
 class EnvConfig {
   static Environment environment = Environment.dev;
   static String _overrideBaseUrl = '';
+  static bool isEmulator = false; // Set to true if testing on Android emulator
 
   static Future<void> loadCustomBaseUrl() async {
     final savedUrl = await SecureStorage.getCustomBaseUrl();
@@ -21,9 +22,10 @@ class EnvConfig {
   }
 
   /// Resolves target base URL:
-  /// 1. Custom Overridden Base URL (for physical TECNO phone on Wi-Fi)
-  /// 2. Android Emulator (http://10.0.2.2:5000/api/v1)
-  /// 3. Web / Windows Desktop (http://localhost:5000/api/v1)
+  /// 1. Custom Overridden Base URL
+  /// 2. Physical Android Device with ADB Reverse (http://127.0.0.1:5000/api/v1)
+  /// 3. Android Emulator (http://10.0.2.2:5000/api/v1)
+  /// 4. Web / Windows Desktop (http://localhost:5000/api/v1)
   static String get baseUrl {
     if (_overrideBaseUrl.isNotEmpty) {
       return _overrideBaseUrl.endsWith('/api/v1')
@@ -32,7 +34,9 @@ class EnvConfig {
     }
 
     if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
-      return 'http://10.0.2.2:5000/api/v1';
+      return isEmulator
+          ? 'http://10.0.2.2:5000/api/v1'
+          : 'http://127.0.0.1:5000/api/v1';
     }
 
     return 'http://localhost:5000/api/v1';
