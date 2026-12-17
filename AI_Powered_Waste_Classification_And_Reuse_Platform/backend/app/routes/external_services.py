@@ -12,44 +12,51 @@ external_bp = Blueprint("external", __name__, url_prefix="/api/v1/external")
 def web_search_proxy(current_user):
     """
     GET /api/v1/external/search?q=<query>
-    Web Search Proxy via Brave Search API.
+    Web Search Proxy via Tavily Search API.
     """
     query = request.args.get("q", "").strip()
     if not query:
         return error_response(code="INVALID_INPUT", message="Search query parameter 'q' is required", status_code=400)
 
-    api_key = os.getenv("BRAVE_SEARCH_API_KEY")
+    if len(query) > 256:
+        return error_response(code="INVALID_INPUT", message="Search query is too long (max 256 characters)", status_code=400)
+
+    api_key = os.getenv("TAVILY_API_KEY")
     if not api_key:
         return success_response(
             data={
                 "results": [],
                 "is_configured": False,
-                "provider": "Brave Search API",
-                "setup_guidance": "BRAVE_SEARCH_API_KEY is not configured in backend .env. Please obtain a key from https://api.search.brave.com and add it to .env."
+                "provider": "Tavily Search API",
+                "setup_guidance": "TAVILY_API_KEY is not configured in backend .env. Please obtain a key from https://tavily.com and add it to .env."
             },
             message="Web search service is unconfigured"
         )
 
     try:
-        url = "https://api.search.brave.com/res/v1/web/search"
+        url = "https://api.tavily.com/search"
         headers = {
-            "Accept": "application/json",
-            "Accept-Encoding": "gzip",
-            "X-Subscription-Token": api_key
+            "Content-Type": "application/json",
+            "Authorization": f"Bearer {api_key}"
         }
-        params = {"q": query, "count": 5}
-        resp = requests.get(url, headers=headers, params=params, timeout=5)
+        payload = {
+            "query": query,
+            "search_depth": "basic",
+            "max_results": 5
+        }
+        resp = requests.post(url, json=payload, headers=headers, timeout=6)
         if resp.status_code == 200:
-            web_results = resp.json().get("web", {}).get("results", [])
+            data_json = resp.json()
+            tavily_results = data_json.get("results", [])
             results = [{
                 "title": item.get("title"),
-                "snippet": item.get("description"),
+                "snippet": item.get("content") or item.get("snippet"),
                 "url": item.get("url")
-            } for item in web_results]
-            return success_response(data={"results": results, "is_configured": True, "provider": "Brave Search API"})
-        return error_response(code="EXTERNAL_API_ERROR", message=f"Brave Search API returned status {resp.status_code}", status_code=502)
+            } for item in tavily_results]
+            return success_response(data={"results": results, "is_configured": True, "provider": "Tavily Search API"})
+        return error_response(code="EXTERNAL_API_ERROR", message=f"Tavily Search API returned status {resp.status_code}", status_code=502)
     except Exception:
-        return error_response(code="TIMEOUT", message="Outbound Brave Search request timed out", status_code=504)
+        return error_response(code="TIMEOUT", message="Outbound Tavily Search request timed out", status_code=504)
 
 
 @external_bp.route("/youtube", methods=["GET"])
