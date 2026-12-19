@@ -75,3 +75,8 @@ app.*.map.json
 
 # Large ML Dataset - Keep locally, never upload to GitHub
 /garbage_classification/
+
+
+.env
+.env.*
+!.env.example
