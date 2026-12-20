@@ -1,0 +1,2 @@
+PS D:\Andriod Project\AI_Powered_Waste_Classification_And_Reuse_Platform> & "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe" reverse tcp:5000 tcp:5000
+PS D:\Andriod Project\AI_Powered_Waste_Classification_And_Reuse_Platform> & "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe" reverse --list
