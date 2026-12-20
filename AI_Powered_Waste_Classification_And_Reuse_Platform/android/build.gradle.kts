@@ -24,6 +24,12 @@ subprojects {
                 val method = extension.javaClass.getMethod("compileSdkVersion", Int::class.java)
                 method.invoke(extension, 36)
             } catch (_: Exception) {}
+
+            try {
+                val compileOpt = extension.javaClass.getMethod("getCompileOptions").invoke(extension)
+                compileOpt.javaClass.getMethod("setSourceCompatibility", JavaVersion::class.java).invoke(compileOpt, JavaVersion.VERSION_17)
+                compileOpt.javaClass.getMethod("setTargetCompatibility", JavaVersion::class.java).invoke(compileOpt, JavaVersion.VERSION_17)
+            } catch (_: Exception) {}
         }
     }
 
@@ -33,16 +39,8 @@ subprojects {
     }
 
     tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
-        val javaTarget = project.extensions.findByType<com.android.build.gradle.BaseExtension>()
-            ?.compileOptions?.targetCompatibility?.toString() ?: "17"
-        if (javaTarget == "1.8" || javaTarget == "8") {
-            compilerOptions {
-                jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_1_8)
-            }
-        } else {
-            compilerOptions {
-                jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
-            }
+        compilerOptions {
+            jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
         }
     }
 }

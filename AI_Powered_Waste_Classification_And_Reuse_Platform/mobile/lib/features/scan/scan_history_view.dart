@@ -38,9 +38,8 @@ class _ScanHistoryViewState extends State<ScanHistoryView> {
 
       List<Map<String, dynamic>> loadedScans = [];
       if (data is List) {
-        loadedScans = data
-            .map((item) => Map<String, dynamic>.from(item))
-            .toList();
+        loadedScans =
+            data.map((item) => Map<String, dynamic>.from(item)).toList();
       }
 
       setState(() {
@@ -194,14 +193,13 @@ class _ScanHistoryViewState extends State<ScanHistoryView> {
         itemBuilder: (context, index) {
           final scan = _scans[index];
           final scanId = scan['_id']?.toString() ?? '';
-          final categoryName =
-              scan['selected_category']?.toString() ??
+          final categoryName = scan['selected_category']?.toString() ??
               scan['category']?.toString() ??
               'Waste Category';
           final originalPrediction = scan['original_prediction']?.toString();
           final wasCorrected = scan['was_manually_corrected'] == true;
-          final double confidence = ((scan['confidence'] ?? 0.0) as num)
-              .toDouble();
+          final double confidence =
+              ((scan['confidence'] ?? 0.0) as num).toDouble();
           final formattedTime = _formatTimestamp(
             scan['scanned_at']?.toString(),
           );

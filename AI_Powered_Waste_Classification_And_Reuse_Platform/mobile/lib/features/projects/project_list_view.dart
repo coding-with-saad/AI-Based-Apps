@@ -55,9 +55,8 @@ class _ProjectListViewState extends State<ProjectListView> {
 
       List<Map<String, dynamic>> loadedProjects = [];
       if (data is List) {
-        loadedProjects = data
-            .map((item) => Map<String, dynamic>.from(item))
-            .toList();
+        loadedProjects =
+            data.map((item) => Map<String, dynamic>.from(item)).toList();
       }
 
       if (!mounted) return;
@@ -83,9 +82,8 @@ class _ProjectListViewState extends State<ProjectListView> {
     try {
       await _apiClient.put('/projects/$projectId', body: {'status': newStatus});
       if (!mounted) return;
-      final statusText = newStatus == 'completed'
-          ? 'Completed'
-          : 'Reopened as In Progress';
+      final statusText =
+          newStatus == 'completed' ? 'Completed' : 'Reopened as In Progress';
       messenger.showSnackBar(
         SnackBar(
           content: Text('Project "$currentTitle" marked as $statusText.'),
@@ -110,7 +108,7 @@ class _ProjectListViewState extends State<ProjectListView> {
     final isEdit = existingProject != null;
     final projectId = isEdit
         ? (existingProject['_id']?.toString() ??
-              existingProject['id']?.toString())
+            existingProject['id']?.toString())
         : null;
 
     final titleController = TextEditingController(

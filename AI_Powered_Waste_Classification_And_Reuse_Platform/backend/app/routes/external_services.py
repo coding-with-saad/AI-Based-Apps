@@ -37,9 +37,10 @@ def web_search_proxy(current_user):
         url = "https://api.tavily.com/search"
         headers = {
             "Content-Type": "application/json",
-            "Authorization": f"Bearer {api_key}"
+            "api-key": api_key
         }
         payload = {
+            "api_key": api_key,
             "query": query,
             "search_depth": "basic",
             "max_results": 5

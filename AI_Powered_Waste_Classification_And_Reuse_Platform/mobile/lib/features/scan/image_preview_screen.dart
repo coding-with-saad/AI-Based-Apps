@@ -204,7 +204,8 @@ class _ImagePreviewScreenState extends State<ImagePreviewScreen> {
                   backgroundColor: const Color(0xFFFFEBEE),
                   child: Row(
                     children: [
-                      const Icon(Icons.error_outline, color: AppColors.errorRed),
+                      const Icon(Icons.error_outline,
+                          color: AppColors.errorRed),
                       const SizedBox(width: 12),
                       Expanded(
                         child: Text(
@@ -427,8 +428,8 @@ class _ImagePreviewScreenState extends State<ImagePreviewScreen> {
                             (idx) {
                               final candidate = _result!.top2Candidates[idx];
                               final isSelected = _selectedCandidateIndex == idx;
-                              final confPercent =
-                                  (candidate.confidence * 100).toStringAsFixed(1);
+                              final confPercent = (candidate.confidence * 100)
+                                  .toStringAsFixed(1);
 
                               return AppChip(
                                 label: '${candidate.label} ($confPercent%)',
@@ -490,7 +491,8 @@ class _ImagePreviewScreenState extends State<ImagePreviewScreen> {
                       ? 'Explore Upcycling Ideas for $_selectedLabel'
                       : 'Please Confirm Waste Category Above',
                   icon: Icons.lightbulb_outline_rounded,
-                  onPressed: _selectedLabel != null ? _proceedToReuseIdeas : null,
+                  onPressed:
+                      _selectedLabel != null ? _proceedToReuseIdeas : null,
                 ),
                 const SizedBox(height: 12),
               ],

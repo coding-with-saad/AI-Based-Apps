@@ -33,12 +33,10 @@ class _LoginScreenState extends State<LoginScreen> {
 
   void _handleLogin() async {
     setState(() {
-      _emailError = _emailController.text.trim().isEmpty
-          ? 'Email is required'
-          : null;
-      _passwordError = _passwordController.text.isEmpty
-          ? 'Password is required'
-          : null;
+      _emailError =
+          _emailController.text.trim().isEmpty ? 'Email is required' : null;
+      _passwordError =
+          _passwordController.text.isEmpty ? 'Password is required' : null;
     });
 
     if (_emailError != null || _passwordError != null) return;

@@ -27,8 +27,10 @@ class _SafetyCheckerScreenState extends State<SafetyCheckerScreen> {
           'Chemical leak, toxic heavy metal exposure, or thermal fire hazard.',
       'prohibited_actions':
           'Never cut, crush, burn, or attempt DIY upcycling with batteries.',
-      'handling_instructions': 'Store in a dry, non-conductive container. Cover terminals with electrical tape.',
-      'disposal_guidance': 'Deliver to municipal hazardous waste collection or battery recycling drop-off bins.',
+      'handling_instructions':
+          'Store in a dry, non-conductive container. Cover terminals with electrical tape.',
+      'disposal_guidance':
+          'Deliver to municipal hazardous waste collection or battery recycling drop-off bins.',
     },
     {
       'category': 'Broken Glass',
@@ -36,8 +38,10 @@ class _SafetyCheckerScreenState extends State<SafetyCheckerScreen> {
       'primary_risk': 'Puncture wounds and severe cut lacerations.',
       'prohibited_actions':
           'Never place loose broken glass directly into plastic trash bags.',
-      'handling_instructions': 'Wear thick cut-resistant gloves and safety goggles. Sweep small pieces into cardboard.',
-      'disposal_guidance': 'Wrap securely in rigid cardboard box, seal with tape, label BROKEN GLASS, and dispose per municipal guidelines.',
+      'handling_instructions':
+          'Wear thick cut-resistant gloves and safety goggles. Sweep small pieces into cardboard.',
+      'disposal_guidance':
+          'Wrap securely in rigid cardboard box, seal with tape, label BROKEN GLASS, and dispose per municipal guidelines.',
     },
   ];
 
@@ -59,9 +63,8 @@ class _SafetyCheckerScreenState extends State<SafetyCheckerScreen> {
 
       List<Map<String, dynamic>> loadedData = [];
       if (data is List) {
-        loadedData = data
-            .map((item) => Map<String, dynamic>.from(item))
-            .toList();
+        loadedData =
+            data.map((item) => Map<String, dynamic>.from(item)).toList();
       }
 
       setState(() {
@@ -93,20 +96,16 @@ class _SafetyCheckerScreenState extends State<SafetyCheckerScreen> {
                 itemBuilder: (context, index) {
                   final guide = _guidelines[index];
                   final category = guide['category']?.toString() ?? 'Waste';
-                  final risk =
-                      guide['primary_risk']?.toString() ??
+                  final risk = guide['primary_risk']?.toString() ??
                       guide['risk']?.toString() ??
                       '';
-                  final prohibited =
-                      guide['prohibited_actions']?.toString() ??
+                  final prohibited = guide['prohibited_actions']?.toString() ??
                       guide['prohibited']?.toString() ??
                       '';
-                  final handling =
-                      guide['handling_instructions']?.toString() ??
+                  final handling = guide['handling_instructions']?.toString() ??
                       guide['handling']?.toString() ??
                       '';
-                  final disposal =
-                      guide['disposal_guidance']?.toString() ??
+                  final disposal = guide['disposal_guidance']?.toString() ??
                       guide['disposal']?.toString() ??
                       '';
 

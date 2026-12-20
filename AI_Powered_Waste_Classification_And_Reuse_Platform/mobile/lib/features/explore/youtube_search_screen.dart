@@ -29,7 +29,8 @@ class _YoutubeSearchScreenState extends State<YoutubeSearchScreen> {
   @override
   void initState() {
     super.initState();
-    _searchController = TextEditingController(text: widget.initialQuery ?? 'upcycling DIY tutorial');
+    _searchController = TextEditingController(
+        text: widget.initialQuery ?? 'upcycling DIY tutorial');
     if (widget.initialQuery != null && widget.initialQuery!.isNotEmpty) {
       _performSearch();
     }
@@ -127,6 +128,7 @@ class _YoutubeSearchScreenState extends State<YoutubeSearchScreen> {
                     child: AppButton(
                       text: 'Search',
                       icon: Icons.search_rounded,
+                      isFullWidth: false,
                       onPressed: _isSearching ? null : _performSearch,
                     ),
                   ),
@@ -205,7 +207,8 @@ class _YoutubeSearchScreenState extends State<YoutubeSearchScreen> {
                     itemBuilder: (context, index) {
                       final video = videos[index];
                       final title = video['title']?.toString() ?? 'Tutorial';
-                      final description = video['description']?.toString() ?? '';
+                      final description =
+                          video['description']?.toString() ?? '';
                       final videoUrl = video['video_url']?.toString() ?? '';
                       final thumbnailUrl = video['thumbnail']?.toString() ?? '';
 
@@ -224,8 +227,9 @@ class _YoutubeSearchScreenState extends State<YoutubeSearchScreen> {
                                     height: 160,
                                     width: double.infinity,
                                     fit: BoxFit.cover,
-                                    errorBuilder: (context, error, stackTrace) =>
-                                        const SizedBox.shrink(),
+                                    errorBuilder:
+                                        (context, error, stackTrace) =>
+                                            const SizedBox.shrink(),
                                   ),
                                 ),
                                 const SizedBox(height: 10),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../core/network/api_client.dart';
+import '../../core/network/api_error.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/widgets/app_app_bar.dart';
 import '../../core/widgets/app_button.dart';
@@ -53,6 +54,13 @@ class _ExploreSearchScreenState extends State<ExploreSearchScreen> {
       if (!mounted) return;
       setState(() {
         _searchResponse = data;
+        _isSearching = false;
+      });
+    } on ApiError catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _errorMessage =
+            'Tavily Search service temporarily unavailable (Status ${e.statusCode}). Please verify your TAVILY_API_KEY in backend/.env or try again.';
         _isSearching = false;
       });
     } catch (e) {
@@ -116,6 +124,7 @@ class _ExploreSearchScreenState extends State<ExploreSearchScreen> {
                     child: AppButton(
                       text: 'Search',
                       icon: Icons.search_rounded,
+                      isFullWidth: false,
                       onPressed: _isSearching ? null : _performSearch,
                     ),
                   ),
@@ -133,10 +142,41 @@ class _ExploreSearchScreenState extends State<ExploreSearchScreen> {
               else if (_errorMessage != null)
                 Expanded(
                   child: Center(
-                    child: Text(
-                      _errorMessage!,
-                      style: const TextStyle(color: AppColors.errorRed),
-                      textAlign: TextAlign.center,
+                    child: Padding(
+                      padding: const EdgeInsets.all(16.0),
+                      child: AppCard(
+                        backgroundColor: const Color(0xFFFFEBEE),
+                        child: Padding(
+                          padding: const EdgeInsets.all(16.0),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              const Icon(
+                                Icons.warning_amber_rounded,
+                                size: 40,
+                                color: AppColors.errorRed,
+                              ),
+                              const SizedBox(height: 12),
+                              const Text(
+                                'Search Error',
+                                style: TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 16,
+                                  color: AppColors.errorRed,
+                                ),
+                              ),
+                              const SizedBox(height: 8),
+                              Text(
+                                _errorMessage!,
+                                textAlign: TextAlign.center,
+                                style: const TextStyle(
+                                  color: AppColors.textSecondary,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
                     ),
                   ),
                 )

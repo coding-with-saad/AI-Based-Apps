@@ -8,6 +8,7 @@ import 'eco_shopping_screen.dart';
 import 'explore_search_screen.dart';
 import 'reuse_ideas_screen.dart';
 import 'safety_checker_screen.dart';
+import 'youtube_search_screen.dart';
 
 class ExploreScreen extends StatelessWidget {
   const ExploreScreen({super.key});
@@ -64,6 +65,20 @@ class ExploreScreen extends StatelessWidget {
                       context,
                       MaterialPageRoute(
                         builder: (_) => const ExploreSearchScreen(),
+                      ),
+                    );
+                  },
+                ),
+                _buildExploreCard(
+                  context,
+                  'YouTube DIY Guides',
+                  Icons.video_library_rounded,
+                  Colors.red.shade700,
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => const YoutubeSearchScreen(),
                       ),
                     );
                   },

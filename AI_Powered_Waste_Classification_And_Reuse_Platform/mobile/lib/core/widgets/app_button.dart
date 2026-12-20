@@ -11,6 +11,7 @@ class AppButton extends StatelessWidget {
   final AppButtonVariant variant;
   final bool isLoading;
   final bool isDisabled;
+  final bool isFullWidth;
   final IconData? icon;
 
   const AppButton({
@@ -20,19 +21,21 @@ class AppButton extends StatelessWidget {
     this.variant = AppButtonVariant.primary,
     this.isLoading = false,
     this.isDisabled = false,
+    this.isFullWidth = true,
     this.icon,
   });
 
   @override
   Widget build(BuildContext context) {
     final effectiveOnPressed = (isLoading || isDisabled) ? null : onPressed;
+    final minSize = Size(isFullWidth ? double.infinity : 0, 50);
 
     if (variant == AppButtonVariant.outlined) {
       return OutlinedButton(
         onPressed: effectiveOnPressed,
         style: OutlinedButton.styleFrom(
           side: const BorderSide(color: AppColors.forestGreen, width: 1.5),
-          minimumSize: const Size(double.infinity, 50),
+          minimumSize: minSize,
           shape: const RoundedRectangleBorder(borderRadius: AppRadii.borderMd),
         ),
         child: _buildChild(AppColors.forestGreen),
@@ -46,7 +49,7 @@ class AppButton extends StatelessWidget {
           backgroundColor: AppColors.lightMint,
           foregroundColor: AppColors.forestGreen,
           elevation: 0,
-          minimumSize: const Size(double.infinity, 50),
+          minimumSize: minSize,
           shape: const RoundedRectangleBorder(borderRadius: AppRadii.borderMd),
         ),
         child: _buildChild(AppColors.forestGreen),
@@ -67,7 +70,7 @@ class AppButton extends StatelessWidget {
         backgroundColor: AppColors.forestGreen,
         foregroundColor: Colors.white,
         elevation: 2,
-        minimumSize: const Size(double.infinity, 50),
+        minimumSize: minSize,
         shape: const RoundedRectangleBorder(borderRadius: AppRadii.borderMd),
       ),
       child: _buildChild(Colors.white),
@@ -89,15 +92,19 @@ class AppButton extends StatelessWidget {
     if (icon != null) {
       return Row(
         mainAxisAlignment: MainAxisAlignment.center,
+        mainAxisSize: MainAxisSize.min,
         children: [
           Icon(icon, size: 20, color: color),
           const SizedBox(width: 8),
-          Text(
-            text,
-            style: TextStyle(
-              color: color,
-              fontSize: 16,
-              fontWeight: FontWeight.bold,
+          Flexible(
+            child: Text(
+              text,
+              style: TextStyle(
+                color: color,
+                fontSize: 16,
+                fontWeight: FontWeight.bold,
+              ),
+              overflow: TextOverflow.ellipsis,
             ),
           ),
         ],
@@ -106,7 +113,12 @@ class AppButton extends StatelessWidget {
 
     return Text(
       text,
-      style: TextStyle(color: color, fontSize: 16, fontWeight: FontWeight.bold),
+      style: TextStyle(
+        color: color,
+        fontSize: 16,
+        fontWeight: FontWeight.bold,
+      ),
+      overflow: TextOverflow.ellipsis,
     );
   }
 }

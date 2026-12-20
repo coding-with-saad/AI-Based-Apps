@@ -1,8 +1,8 @@
 import 'dart:io';
 
 import 'package:flutter/services.dart';
+import 'package:flutter_litert/flutter_litert.dart';
 import 'package:image/image.dart' as img;
-import 'package:tflite_flutter/tflite_flutter.dart';
 
 class PredictionCandidate {
   final String label;
@@ -42,7 +42,7 @@ class TfliteService {
     if (_isInitialized) return;
 
     try {
-      // 1. Load labels file from Flutter assets
+      // 1. Load labels file from Flutter assets bundle
       try {
         final labelData = await rootBundle.loadString(
           'assets/models/labels.txt',
@@ -64,7 +64,7 @@ class TfliteService {
         );
       }
 
-      // 2. Load TFLite Model using in-memory ByteData buffer with multi-level fallback
+      // 2. Load LiteRT Model from Flutter assets bundle directly into in-memory ByteData buffer
       try {
         final ByteData modelData = await rootBundle.load(
           'assets/models/garbage_classifier.tflite',
@@ -77,21 +77,9 @@ class TfliteService {
         );
         _interpreter = Interpreter.fromBuffer(buffer);
       } catch (e) {
-        try {
-          _interpreter = await Interpreter.fromAsset(
-            'assets/models/garbage_classifier.tflite',
-          );
-        } catch (_) {
-          try {
-            _interpreter = await Interpreter.fromAsset(
-              'models/garbage_classifier.tflite',
-            );
-          } catch (innerErr) {
-            throw Exception(
-              'TFLite model file (assets/models/garbage_classifier.tflite) could not be loaded: $innerErr',
-            );
-          }
-        }
+        throw Exception(
+          'LiteRT model asset (assets/models/garbage_classifier.tflite) could not be loaded: $e',
+        );
       }
 
       // 3. Inspect and validate tensor shapes
@@ -159,7 +147,7 @@ class TfliteService {
       (_) => List<double>.filled(_labels.length, 0.0),
     );
 
-    // Execute genuine TFLite inference via interpreter.run()
+    // Execute genuine LiteRT inference via interpreter.run()
     _interpreter!.run(inputTensor, outputTensor);
 
     // Read the actual 10 output class scores from CNN model output layer
