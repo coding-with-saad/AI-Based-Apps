@@ -64,33 +64,27 @@ class TfliteService {
         );
       }
 
-      // 2. Load TFLite Model using in-memory ByteData buffer (resilient against Android APK asset compression & offset locks)
+      // 2. Load TFLite Model using in-memory ByteData buffer with multi-level fallback
       try {
         final ByteData modelData = await rootBundle.load(
           'assets/models/garbage_classifier.tflite',
         );
-        final Uint8List buffer = modelData.buffer.asUint8List(
-          modelData.offsetInBytes,
-          modelData.lengthInBytes,
-        );
-
-        final options = InterpreterOptions()..threads = 2;
-        _interpreter = Interpreter.fromBuffer(buffer, options: options);
-      } catch (e) {
-        // Resilient fallbacks for diverse Android OS devices & runtimes
-        try {
-          final ByteData modelData = await rootBundle.load(
-            'assets/models/garbage_classifier.tflite',
-          );
-          final Uint8List buffer = modelData.buffer.asUint8List(
+        final Uint8List buffer = Uint8List.fromList(
+          modelData.buffer.asUint8List(
             modelData.offsetInBytes,
             modelData.lengthInBytes,
+          ),
+        );
+        _interpreter = Interpreter.fromBuffer(buffer);
+      } catch (e) {
+        try {
+          _interpreter = await Interpreter.fromAsset(
+            'assets/models/garbage_classifier.tflite',
           );
-          _interpreter = Interpreter.fromBuffer(buffer);
         } catch (_) {
           try {
             _interpreter = await Interpreter.fromAsset(
-              'assets/models/garbage_classifier.tflite',
+              'models/garbage_classifier.tflite',
             );
           } catch (innerErr) {
             throw Exception(
