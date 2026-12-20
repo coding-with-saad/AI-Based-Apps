@@ -29,6 +29,7 @@ class _ImagePreviewScreenState extends State<ImagePreviewScreen> {
   String? _selectedLabel;
   int _selectedCandidateIndex = 0;
   String? _errorMessage;
+  bool _showManualOverride = false;
 
   final List<String> _supportedCategories = const [
     'Batteries',
@@ -62,9 +63,10 @@ class _ImagePreviewScreenState extends State<ImagePreviewScreen> {
       if (!mounted) return;
       setState(() {
         _result = result;
-        // If uncertain (< 60%), do not auto-select provisional prediction; require explicit user confirmation
+        // If uncertain (< 60%), require explicit user selection; otherwise default to model prediction
         _selectedLabel = result.isUncertain ? null : result.label;
         _selectedCandidateIndex = 0;
+        _showManualOverride = false;
         _isAnalyzing = false;
       });
     } catch (e) {
@@ -93,7 +95,7 @@ class _ImagePreviewScreenState extends State<ImagePreviewScreen> {
         : _result!.label;
     final selectedCategory = _selectedLabel!;
     final wasManuallyCorrected =
-        _result!.isUncertain || _selectedCandidateIndex == 1;
+        _result!.isUncertain || _selectedCandidateIndex == 1 || (originalPrediction != selectedCategory);
 
     // Asynchronously submit scan record to backend API
     try {
@@ -294,7 +296,7 @@ class _ImagePreviewScreenState extends State<ImagePreviewScreen> {
                       Text(
                         _result!.isUncertain
                             ? 'Low Model Confidence (${(_result!.confidence * 100).toStringAsFixed(1)}%). Please explicitly select the correct waste category below.'
-                            : 'AI detected waste category with strong model confidence.',
+                            : 'AI detected waste category. If incorrect, you can change it below.',
                         style: TextStyle(
                           fontSize: 13,
                           color: _result!.isUncertain
@@ -302,13 +304,42 @@ class _ImagePreviewScreenState extends State<ImagePreviewScreen> {
                               : AppColors.textSecondary,
                         ),
                       ),
+                      const SizedBox(height: 12),
+                      // Manual Override Toggle Button
+                      Align(
+                        alignment: Alignment.centerLeft,
+                        child: TextButton.icon(
+                          onPressed: () {
+                            setState(() {
+                              _showManualOverride = !_showManualOverride;
+                            });
+                          },
+                          icon: Icon(
+                            _showManualOverride
+                                ? Icons.expand_less
+                                : Icons.edit_outlined,
+                            size: 16,
+                            color: AppColors.forestGreen,
+                          ),
+                          label: Text(
+                            _showManualOverride
+                                ? 'Hide Category Override'
+                                : 'Incorrect? Change Material Category',
+                            style: const TextStyle(
+                              color: AppColors.forestGreen,
+                              fontWeight: FontWeight.bold,
+                              fontSize: 13,
+                            ),
+                          ),
+                        ),
+                      ),
                     ],
                   ),
                 ),
                 const SizedBox(height: 16),
 
-                // Honest Unsupported / Low-Confidence Object Warning & Confirmation Card
-                if (_result!.isUncertain) ...[
+                // Manual Override Dropdown Card (Always available or when toggled)
+                if (_showManualOverride || _result!.isUncertain) ...[
                   AppCard(
                     backgroundColor: Colors.amber.shade50,
                     child: Column(
@@ -317,13 +348,15 @@ class _ImagePreviewScreenState extends State<ImagePreviewScreen> {
                         Row(
                           children: [
                             Icon(
-                              Icons.error_outline_rounded,
+                              Icons.edit_note_rounded,
                               size: 20,
                               color: Colors.amber.shade900,
                             ),
                             const SizedBox(width: 8),
                             Text(
-                              'Low Confidence / Provisional Classification',
+                              _result!.isUncertain
+                                  ? 'Provisional Classification Confirmation'
+                                  : 'Manual Category Override',
                               style: TextStyle(
                                 fontWeight: FontWeight.bold,
                                 fontSize: 14,
@@ -334,7 +367,9 @@ class _ImagePreviewScreenState extends State<ImagePreviewScreen> {
                         ),
                         const SizedBox(height: 8),
                         Text(
-                          'The AI evaluated low confidence (${(_result!.confidence * 100).toStringAsFixed(1)}%) for this image. This may be an unsupported item (such as an electronic peripheral, computer mouse, or furniture).\n\nPlease select the correct waste category below to proceed:',
+                          _result!.isUncertain
+                              ? 'Please select the correct waste category from the 10 supported classes to proceed:'
+                              : 'If the AI prediction is incorrect, select the correct waste category below:',
                           style: TextStyle(
                             fontSize: 12,
                             height: 1.4,
@@ -342,19 +377,12 @@ class _ImagePreviewScreenState extends State<ImagePreviewScreen> {
                           ),
                         ),
                         const SizedBox(height: 12),
-                        const Text(
-                          'Confirm Actual Waste Material Category:',
-                          style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.bold,
-                            color: AppColors.textPrimary,
-                          ),
-                        ),
-                        const SizedBox(height: 6),
                         DropdownButtonFormField<String>(
-                          value: _selectedLabel,
+                          value: _supportedCategories.contains(_selectedLabel)
+                              ? _selectedLabel
+                              : null,
                           decoration: InputDecoration(
-                            hintText: '-- Select waste category --',
+                            hintText: '-- Select correct waste category --',
                             contentPadding: const EdgeInsets.symmetric(
                               horizontal: 12,
                               vertical: 8,
@@ -387,7 +415,7 @@ class _ImagePreviewScreenState extends State<ImagePreviewScreen> {
                 ],
 
                 // Top-2 Candidate Selection Card (Active when confidence 0.45 - 0.65)
-                if (_hasTop2Candidates) ...[
+                if (_hasTop2Candidates && !_result!.isUncertain) ...[
                   AppCard(
                     backgroundColor: AppColors.lightMint.withOpacity(0.5),
                     child: Column(
