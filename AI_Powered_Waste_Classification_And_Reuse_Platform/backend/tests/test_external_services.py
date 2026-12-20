@@ -9,8 +9,11 @@ def get_auth_token(client, username="ext_user", email="ext@example.com"):
     return json.loads(res.data)["data"]["token"]
 
 
-def test_external_services_unconfigured_guidance(client):
+def test_external_services_unconfigured_guidance(client, monkeypatch):
     """Test external proxies return clean setup guidance when keys are unconfigured (no fake results)."""
+    monkeypatch.delenv("TAVILY_API_KEY", raising=False)
+    monkeypatch.delenv("YOUTUBE_API_KEY", raising=False)
+
     token = get_auth_token(client)
     headers = {"Authorization": f"Bearer {token}"}
 

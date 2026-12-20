@@ -13,6 +13,10 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
+    aaptOptions {
+        noCompress += "tflite"
+    }
+
     defaultConfig {
         applicationId = "com.example.project"
         minSdk = flutter.minSdkVersion

@@ -64,15 +64,40 @@ class TfliteService {
         );
       }
 
-      // 2. Load TFLite Model using genuine tflite_flutter Interpreter
+      // 2. Load TFLite Model using in-memory ByteData buffer (resilient against Android APK asset compression & offset locks)
       try {
-        _interpreter = await Interpreter.fromAsset(
+        final ByteData modelData = await rootBundle.load(
           'assets/models/garbage_classifier.tflite',
         );
-      } catch (e) {
-        throw Exception(
-          'TFLite model file (assets/models/garbage_classifier.tflite) could not be loaded: $e',
+        final Uint8List buffer = modelData.buffer.asUint8List(
+          modelData.offsetInBytes,
+          modelData.lengthInBytes,
         );
+
+        final options = InterpreterOptions()..threads = 2;
+        _interpreter = Interpreter.fromBuffer(buffer, options: options);
+      } catch (e) {
+        // Resilient fallbacks for diverse Android OS devices & runtimes
+        try {
+          final ByteData modelData = await rootBundle.load(
+            'assets/models/garbage_classifier.tflite',
+          );
+          final Uint8List buffer = modelData.buffer.asUint8List(
+            modelData.offsetInBytes,
+            modelData.lengthInBytes,
+          );
+          _interpreter = Interpreter.fromBuffer(buffer);
+        } catch (_) {
+          try {
+            _interpreter = await Interpreter.fromAsset(
+              'assets/models/garbage_classifier.tflite',
+            );
+          } catch (innerErr) {
+            throw Exception(
+              'TFLite model file (assets/models/garbage_classifier.tflite) could not be loaded: $innerErr',
+            );
+          }
+        }
       }
 
       // 3. Inspect and validate tensor shapes
