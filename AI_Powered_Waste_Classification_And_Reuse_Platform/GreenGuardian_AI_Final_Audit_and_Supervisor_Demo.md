@@ -206,3 +206,7 @@ To deliver a powerful, professional, 3–5 minute demonstration without risking 
 
 ---
 *Report successfully generated and saved to: `D:\Andriod Project\AI_Powered_Waste_Classification_And_Reuse_Platform\GreenGuardian_AI_Final_Audit_and_Supervisor_Demo.md`*
+
+
+& "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe" reverse --list
+& "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe" reverse tcp:5000 tcp:5000

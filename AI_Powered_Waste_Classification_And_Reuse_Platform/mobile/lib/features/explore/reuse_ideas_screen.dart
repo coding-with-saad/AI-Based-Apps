@@ -174,8 +174,10 @@ class _ReuseIdeasScreenState extends State<ReuseIdeasScreen> {
               color: AppColors.lightMint.withOpacity(0.4),
               child: const Row(
                 children: [
-                  Icon(Icons.lightbulb_outline_rounded,
-                      color: AppColors.forestGreen),
+                  Icon(
+                    Icons.lightbulb_outline_rounded,
+                    color: AppColors.forestGreen,
+                  ),
                   SizedBox(width: 12),
                   Expanded(
                     child: Text(
@@ -279,7 +281,7 @@ class _ReuseIdeasScreenState extends State<ReuseIdeasScreen> {
                               children: [
                                 Row(
                                   mainAxisAlignment:
-                                     MainAxisAlignment.spaceBetween,
+                                      MainAxisAlignment.spaceBetween,
                                   children: [
                                     Chip(
                                       label: Text(idea['category']),
@@ -325,7 +327,7 @@ class _ReuseIdeasScreenState extends State<ReuseIdeasScreen> {
                     ),
             ),
           ],
-        5), // syntax fix
+        ),
       ),
     );
   }

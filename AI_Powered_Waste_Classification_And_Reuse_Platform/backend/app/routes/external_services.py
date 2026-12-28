@@ -23,7 +23,6 @@ def web_search_proxy(current_user):
 
     api_key = os.getenv("TAVILY_API_KEY")
 
-    # Curated environmental search fallback for flawless live demonstrations
     curated_fallbacks = [
         {
             "title": f"Upcycling & Recycling Guide for {query.title()}",
@@ -44,7 +43,12 @@ def web_search_proxy(current_user):
 
     if not api_key:
         return success_response(
-            data={"results": curated_fallbacks, "is_configured": False, "provider": "GreenGuardian Curated Fallback"},
+            data={
+                "results": curated_fallbacks,
+                "is_configured": False,
+                "provider": "GreenGuardian Curated Fallback",
+                "setup_guidance": "TAVILY_API_KEY is not configured in backend .env. Please obtain a key from https://tavily.com and add it to .env."
+            },
             message="Web search service running on fallback mode"
         )
 
@@ -73,14 +77,23 @@ def web_search_proxy(current_user):
                 results = curated_fallbacks
             return success_response(data={"results": results, "is_configured": True, "provider": "Tavily Search API"})
 
-        # If upstream Tavily returns status 432, 401, 429, etc., fallback gracefully instead of 502
         return success_response(
-            data={"results": curated_fallbacks, "is_configured": True, "provider": "GreenGuardian Curated Fallback (Upstream Fallback)"},
+            data={
+                "results": curated_fallbacks,
+                "is_configured": True,
+                "provider": "GreenGuardian Curated Fallback (Upstream Fallback)",
+                "setup_guidance": f"Tavily API returned status {resp.status_code}; served curated fallback."
+            },
             message=f"Tavily API status {resp.status_code}; served curated fallback."
         )
     except Exception:
         return success_response(
-            data={"results": curated_fallbacks, "is_configured": True, "provider": "GreenGuardian Curated Fallback (Timeout Fallback)"},
+            data={
+                "results": curated_fallbacks,
+                "is_configured": True,
+                "provider": "GreenGuardian Curated Fallback (Timeout Fallback)",
+                "setup_guidance": "Outbound Tavily Search request timed out; served curated fallback."
+            },
             message="Outbound search request timed out; served curated fallback."
         )
 
@@ -117,7 +130,12 @@ def youtube_search_proxy(current_user):
 
     if not api_key:
         return success_response(
-            data={"videos": curated_videos, "is_configured": False, "provider": "GreenGuardian Curated Video Fallback"},
+            data={
+                "videos": curated_videos,
+                "is_configured": False,
+                "provider": "GreenGuardian Curated Video Fallback",
+                "setup_guidance": "YOUTUBE_API_KEY is not configured in backend .env. Please obtain a Google Cloud YouTube Data API v3 key and add it to .env."
+            },
             message="YouTube service running on fallback mode"
         )
 
@@ -138,12 +156,22 @@ def youtube_search_proxy(current_user):
             return success_response(data={"videos": videos, "is_configured": True, "provider": "YouTube Data API v3"})
 
         return success_response(
-            data={"videos": curated_videos, "is_configured": True, "provider": "GreenGuardian Curated Video Fallback (Upstream Fallback)"},
+            data={
+                "videos": curated_videos,
+                "is_configured": True,
+                "provider": "GreenGuardian Curated Video Fallback (Upstream Fallback)",
+                "setup_guidance": f"YouTube API returned status {resp.status_code}; served curated video fallback."
+            },
             message=f"YouTube API status {resp.status_code}; served curated video fallback."
         )
     except Exception:
         return success_response(
-            data={"videos": curated_videos, "is_configured": True, "provider": "GreenGuardian Curated Video Fallback (Timeout Fallback)"},
+            data={
+                "videos": curated_videos,
+                "is_configured": True,
+                "provider": "GreenGuardian Curated Video Fallback (Timeout Fallback)",
+                "setup_guidance": "Outbound YouTube request timed out; served curated video fallback."
+            },
             message="Outbound YouTube request timed out; served curated video fallback."
         )
 
