@@ -78,3 +78,6 @@ This document summarizes the machine learning architecture, dataset provenance, 
 
 ### Q5: How is user security and data privacy maintained on the backend?
 **Answer**: User passwords are securely hashed using Werkzeug's `pbkdf2:sha256`. Authenticated API routes require expiring JWT Bearer tokens, and MongoDB queries enforce strict server-side ownership checks (`403 Forbidden`) to guarantee complete user data isolation.
+
+
+Keras is a high-level Python deep learning API used to quickly build, train, and deploy artificial neural networks.
